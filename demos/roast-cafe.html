@@ -3,148 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROAST. — 香港精品咖啡烘豆室 | Demo by POISON L.HK STUDIO</title>
+  <title>ROAST. — 上環精品咖啡烘豆室｜Demo by POISON L.HK STUDIO</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F2EC;
-      --surface: #FFFFFF;
-      --surface-soft: #EFE9E0;
-      --ink: #241A14;
-      --muted: #6E5B4F;
-      --border: #E2D9CE;
-      --accent: #8C5A3C;
+      --bg: #F4EFE6;
+      --paper: #FAF7F2;
+      --ink: #1E1610;
+      --muted: #6C5D50;
+      --rule: #DDD3C5;
+      --accent: #7A4B2E;
+      --serif: "Cormorant Garamond", "Noto Serif TC", "Noto Serif CJK HK", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans CJK HK", "Noto Sans TC", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans CJK HK", "Noto Sans TC", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    :focus-visible { outline: 1.5px solid var(--accent); outline-offset: 3px; }
     .demo-bar {
-      background: #141210; color: #E7E3DF; font-size: 12px; padding: 9px 20px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: #14100D; color: #D8CFC4; font-size: 11px; letter-spacing: 0.06em; padding: 9px 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--mono);
     }
-    .demo-bar a, .demo-bar button {
-      color: #FFFFFF; text-decoration: none; font-weight: 600;
-      background: transparent; border: none; font: inherit; cursor: pointer; padding: 0;
-    }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .demo-bar a, .demo-bar button { color: #FFFFFF; text-decoration: none; font: inherit; background: none; border: none; cursor: pointer; padding: 0; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+    /* Masthead */
     header {
-      border-bottom: 1px solid var(--border); padding: 20px 0;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 22px 0; border-bottom: 1px solid var(--rule);
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
     }
-    .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; text-decoration: none; color: var(--ink); }
-    nav { display: flex; gap: 22px; align-items: center; }
-    nav a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.18s; }
+    .hdr-meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+    .logo { font-family: var(--serif); font-size: 30px; font-weight: 600; letter-spacing: 0.08em; text-decoration: none; color: var(--ink); text-align: center; }
+    nav { display: flex; justify-content: flex-end; gap: 22px; align-items: center; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
     nav a:hover { color: var(--ink); }
     .lang-btn {
-      border: 1px solid var(--border); background: transparent; color: var(--ink);
-      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+      font-family: var(--mono); font-size: 11px; border: 1px solid var(--rule);
+      background: transparent; color: var(--ink); padding: 4px 10px; cursor: pointer;
     }
     .lang-btn:hover { border-color: var(--ink); }
-    .hero {
-      padding: 80px 0 72px; display: grid; grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px; align-items: center; border-bottom: 1px solid var(--border);
-    }
-    .eyebrow {
-      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--accent); font-weight: 700; margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(34px, 5vw, 54px); line-height: 1.1; letter-spacing: -0.03em;
-      margin: 0 0 20px; font-weight: 700;
-    }
-    .lead { font-size: 16px; color: var(--muted); margin: 0 0 32px; max-width: 44ch; }
-    .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    /* Editorial Hero */
+    .hero { padding: 68px 0 72px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: end; }
+    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase; margin-bottom: 20px; }
+    h1 { font-family: var(--serif); font-size: clamp(36px, 4.4vw, 54px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 24px; }
+    h1 em { font-style: normal; font-weight: 600; color: var(--accent); }
+    html[lang="en"] h1 em { font-style: italic; font-weight: 500; }
+    .lead { font-size: 15px; color: var(--muted); max-width: 42ch; margin: 0 0 34px; }
+    .cta-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--ink); color: #FFFFFF; padding: 13px 24px; border-radius: 999px;
-      text-decoration: none; font-size: 14px; font-weight: 600; border: 1px solid var(--ink);
-      cursor: pointer; transition: opacity 0.18s, background 0.18s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--ink); color: #FAF7F2; padding: 13px 26px; text-decoration: none;
+      font-size: 13px; letter-spacing: 0.06em; border: 1px solid var(--ink); cursor: pointer;
+      transition: background 0.2s, color 0.2s;
     }
-    .btn:hover { opacity: 0.88; }
-    .btn-outline { background: transparent; color: var(--ink); border-color: var(--border); }
-    .btn-outline:hover { border-color: var(--ink); opacity: 1; }
-    .hero-card {
-      background: var(--ink); color: #F6F2EC; padding: 36px; border-radius: 20px;
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 372px;
-      box-shadow: 0 24px 48px -28px rgba(36, 26, 20, 0.45);
+    .btn:hover { background: var(--accent); border-color: var(--accent); }
+    .link-ul { font-size: 13px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+
+    /* Coffee Bag Spec Label (print-grade) */
+    .lot-sheet {
+      background: var(--paper); border: 1px solid var(--ink); padding: 28px 30px;
+      display: flex; flex-direction: column; gap: 20px;
     }
-    .hero-card-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: 0.14em; opacity: 0.72; }
-    .hero-card h2 { font-size: 30px; margin: 18px 0 8px; line-height: 1.2; letter-spacing: -0.02em; }
-    .profile-bars { margin: 22px 0 0; display: grid; gap: 10px; }
-    .pbar { display: grid; grid-template-columns: 72px 1fr 34px; align-items: center; gap: 10px; font-size: 12px; color: rgba(246, 242, 236, 0.78); }
-    .pbar-track { height: 4px; background: rgba(246, 242, 236, 0.16); border-radius: 999px; overflow: hidden; }
-    .pbar-fill { height: 100%; background: #D4B59E; border-radius: 999px; }
-    .hero-card-foot {
-      display: flex; justify-content: space-between; align-items: center;
-      border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 18px; margin-top: 24px; font-size: 13px;
-    }
-    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
-    .sec-head {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      gap: 20px; flex-wrap: wrap; margin-bottom: 32px;
-    }
-    h2.sec-title { font-size: 28px; margin: 0; letter-spacing: -0.02em; }
-    .sec-note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lot-top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+    .lot-title { font-family: var(--serif); font-size: 34px; line-height: 1.1; margin: 0; font-weight: 600; }
+    .lot-notes { font-size: 13px; color: var(--accent); letter-spacing: 0.04em; margin: 4px 0 0; }
+    .spec-table { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+    .spec-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 12px; }
+    .spec-row span { color: var(--muted); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+    .spec-row strong { font-weight: 600; }
+    .lot-price { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 13px; }
+
+    /* Menu Ledger (like a real printed specialty cafe menu!) */
+    section { padding: 72px 0; border-bottom: 1px solid var(--rule); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+    .sec-title { font-family: var(--serif); font-size: 36px; font-weight: 600; margin: 0; line-height: 1.1; }
+    .sec-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+    .tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--rule); }
     .tab {
-      padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border);
-      background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+      background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 2px;
+      color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer; margin-bottom: -1px;
     }
-    .tab.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
-    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .menu-item {
-      width: 100%; text-align: left; font-family: inherit; color: inherit;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 22px 24px; display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 16px; transition: border-color 0.2s, transform 0.2s; cursor: pointer;
+    .tab.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+
+    .ledger { border-top: 1px solid var(--ink); }
+    .menu-row {
+      width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--rule);
+      padding: 20px 6px; text-align: left; color: inherit; font-family: inherit;
+      display: grid; grid-template-columns: 56px 1fr auto auto; gap: 18px; align-items: center;
+      cursor: pointer; transition: background 0.18s;
     }
-    .menu-item:hover { border-color: var(--ink); transform: translateY(-1px); }
-    .menu-tag { font-size: 11px; letter-spacing: 0.1em; color: var(--accent); font-weight: 700; margin-bottom: 6px; display: block; }
-    .menu-item h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
-    .menu-item p { margin: 0; font-size: 13px; color: var(--muted); }
-    .menu-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0; }
-    .price { font-size: 15px; font-weight: 700; white-space: nowrap; }
-    .add-pill {
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: var(--surface-soft); color: var(--ink);
+    .menu-row:hover { background: var(--paper); }
+    .mr-num { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .mr-main h3 { margin: 0 0 3px; font-size: 16px; font-weight: 600; }
+    .mr-main p { margin: 0; font-size: 13px; color: var(--muted); }
+    .mr-price { font-family: var(--mono); font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .mr-add { font-family: var(--mono); font-size: 11px; border: 1px solid var(--rule); padding: 4px 10px; color: var(--ink); }
+    .menu-row:hover .mr-add { background: var(--ink); color: #FAF7F2; border-color: var(--ink); }
+
+    .tray {
+      margin-top: 28px; background: var(--paper); border: 1px solid var(--ink);
+      padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
     }
-    .order-tray {
-      margin-top: 24px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px 22px; display: flex; justify-content: space-between;
-      align-items: center; gap: 16px; flex-wrap: wrap;
-    }
-    .order-meta { font-size: 14px; }
-    .order-meta span { color: var(--muted); font-size: 13px; display: block; margin-top: 2px; }
-    .order-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-    .info-row {
-      display: flex; justify-content: space-between; gap: 16px;
-      padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 14px;
-    }
-    .info-row span:first-child { color: var(--muted); }
-    footer {
-      padding: 36px 0; font-size: 13px; color: var(--muted);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    }
+    .tray-meta strong { display: block; font-family: var(--mono); font-size: 14px; }
+    .tray-meta span { font-size: 12px; color: var(--muted); }
+    .tray-btns { display: flex; gap: 10px; }
+    .btn-sm { padding: 8px 16px; font-size: 12px; }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+    .btn-ghost:hover { border-color: var(--ink); background: transparent; color: var(--ink); }
+
+    /* Story & Visit */
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .info-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+    .info-row span:first-child { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    footer { padding: 34px 0; font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      background: var(--ink); color: #FFFFFF; padding: 10px 20px; border-radius: 999px;
-      font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 40;
-      max-width: calc(100vw - 32px); text-align: center;
+      background: var(--ink); color: #FAF7F2; padding: 10px 20px; font-size: 12px;
+      letter-spacing: 0.04em; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 40;
     }
     .toast.show { opacity: 1; }
-    @media (max-width: 760px) {
-      .hero, .menu-grid, .story-grid { grid-template-columns: 1fr; }
-      .hero { padding: 48px 0; }
-      section { padding: 56px 0; }
+    @media (max-width: 820px) {
+      header { grid-template-columns: auto 1fr; }
+      .hdr-meta { display: none; }
+      .logo { text-align: left; }
+      .hero, .split-2 { grid-template-columns: 1fr; gap: 36px; }
+      .menu-row { grid-template-columns: 1fr auto; gap: 10px; }
+      .mr-num, .mr-add { display: none; }
       nav a { display: none; }
     }
   </style>
@@ -154,46 +143,42 @@
     <span data-zh="ROAST. — 示範概念網站（POISON L.HK STUDIO）" data-en="ROAST. — Concept Demo (POISON L.HK STUDIO)">ROAST. — 示範概念網站（POISON L.HK STUDIO）</span>
     <a id="demo-back" href="../index.html#work" data-zh="返回主頁" data-en="Back to Studio">返回主頁</a>
   </div>
-
   <div class="wrap">
     <header>
+      <div class="hdr-meta">PO YAN ST · SHEUNG WAN</div>
       <a href="#top" class="logo">ROAST.</a>
       <nav aria-label="Main">
         <a href="#menu" data-zh="餐牌" data-en="Menu">餐牌</a>
-        <a href="#story" data-zh="理念" data-en="Story">理念</a>
-        <a href="#visit" data-zh="地址" data-en="Visit">地址</a>
-        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">EN</button>
+        <a href="#visit" data-zh="門市" data-en="Visit">門市</a>
+        <button type="button" class="lang-btn" id="lang-toggle">EN</button>
       </nav>
     </header>
 
     <main id="top">
       <div class="hero">
         <div>
-          <div class="eyebrow" data-zh="上環精品烘豆室 · 每日小批烘焙" data-en="SHEUNG WAN ROASTERY · SMALL BATCH">上環精品烘豆室 · 每日小批烘焙</div>
-          <h1 data-zh="靜下心來，<br>飲一杯乾淨嘅手沖。" data-en="Slow down.<br>Drink clean pour-over.">靜下心來，<br>飲一杯乾淨嘅手沖。</h1>
-          <p class="lead" data-zh="我們每週從埃塞俄比亞與哥倫比亞精選單品生豆，於香港本地小批烘焙，保留花果原始層次。" data-en="Single-origin beans roasted weekly in small batches in Hong Kong to preserve bright floral clarity.">我們每週從埃塞俄比亞與哥倫比亞精選單品生豆，於香港本地小批烘焙，保留花果原始層次。</p>
-          <div class="hero-actions">
-            <a href="#menu" class="btn" data-zh="瀏覽當季餐牌" data-en="View Seasonal Menu">瀏覽當季餐牌</a>
-            <a href="#visit" class="btn btn-outline" data-zh="門市與外帶資訊" data-en="Visit & Pickup">門市與外帶資訊</a>
+          <div class="kicker" data-zh="上環小批烘焙室 · 每日 08:00 開門" data-en="SMALL-BATCH ROASTERY · OPEN 08:00 DAILY">上環小批烘焙室 · 每日 08:00 開門</div>
+          <h1 data-zh="靜下心來，<br>飲一杯<em>乾淨</em>嘅手沖。" data-en="Slow down.<br>Drink <em>clean</em> pour-over.">靜下心來，<br>飲一杯<em>乾淨</em>嘅手沖。</h1>
+          <p class="lead" data-zh="每週於上環小批烘焙埃塞俄比亞與哥倫比亞單品生豆。唔做浮誇打卡飲品，只將花果層次同甜感留喺杯入面。" data-en="Weekly small-batch single-origin roasts in Sheung Wan. No gimmicks—only floral clarity and balanced sweetness.">每週於上環小批烘焙埃塞俄比亞與哥倫比亞單品生豆。唔做浮誇打卡飲品，只將花果層次同甜感留喺杯入面。</p>
+          <div class="cta-row">
+            <a href="#menu" class="btn" data-zh="瀏覽當季豆單" data-en="Explore Menu">瀏覽當季豆單</a>
+            <a href="#visit" class="link-ul" data-zh="上環普仁街 18 號" data-en="18 Po Yan St, Sheung Wan">上環普仁街 18 號</a>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Seasonal Lot">
-          <div class="hero-card-top">
-            <span>NO. 04 · SEASONAL LOT</span>
-            <span>LIGHT ROAST</span>
-          </div>
+        <aside class="lot-sheet" aria-label="Roast Spec">
+          <div class="lot-top"><span>LOT NO. 04 / 2026</span><span>WASHED · G1</span></div>
           <div>
-            <h2 data-zh="耶加雪菲<br>水洗 G1" data-en="Yirgacheffe<br>Washed G1">耶加雪菲<br>水洗 G1</h2>
-            <p style="margin:0;opacity:0.78;font-size:14px;" data-zh="白桃 · 佛手柑 · 茉莉花尾韻" data-en="White peach · Bergamot · Jasmine finish">白桃 · 佛手柑 · 茉莉花尾韻</p>
-            <div class="profile-bars">
-              <div class="pbar"><span data-zh="花香酸質" data-en="Acidity">花香酸質</span><div class="pbar-track"><div class="pbar-fill" style="width:82%"></div></div><span>4/5</span></div>
-              <div class="pbar"><span data-zh="甜感平衡" data-en="Sweetness">甜感平衡</span><div class="pbar-track"><div class="pbar-fill" style="width:90%"></div></div><span>4.5</span></div>
-              <div class="pbar"><span data-zh="烘焙深度" data-en="Roast">烘焙深度</span><div class="pbar-track"><div class="pbar-fill" style="width:32%"></div></div><span>淺焙</span></div>
-            </div>
+            <h2 class="lot-title" data-zh="耶加雪菲 · 沃卡" data-en="Yirgacheffe Worka">耶加雪菲 · 沃卡</h2>
+            <p class="lot-notes" data-zh="白桃 · 佛手柑 · 茉莉花尾韻" data-en="White Peach · Bergamot · Jasmine">白桃 · 佛手柑 · 茉莉花尾韻</p>
           </div>
-          <div class="hero-card-foot">
-            <span data-zh="現場手沖 / 200g 咖啡豆" data-en="Pour-over / 200g Whole Bean">現場手沖 / 200g 咖啡豆</span>
+          <div class="spec-table">
+            <div class="spec-row"><span>Altitude</span><strong>2,050 MASL</strong></div>
+            <div class="spec-row"><span>Roast Level</span><strong data-zh="淺焙（手沖適用）" data-en="Light Filter Roast">淺焙（手沖適用）</strong></div>
+            <div class="spec-row"><span>Roasted On</span><strong data-zh="每週二上午" data-en="Every Tuesday AM">每週二上午</strong></div>
+          </div>
+          <div class="lot-price">
+            <span data-zh="現場手沖 / 200g 咖啡豆" data-en="Pour-over / 200g Bag">現場手沖 / 200g 咖啡豆</span>
             <strong>HK$58 / HK$148</strong>
           </div>
         </aside>
@@ -202,121 +187,82 @@
       <section id="menu">
         <div class="sec-head">
           <div>
-            <h2 class="sec-title" data-zh="當季餐牌" data-en="Seasonal Menu">當季餐牌</h2>
-            <p class="sec-note" data-zh="點擊任何項目可加入下方示範外帶清單。" data-en="Tap any item to add it to the live demo pickup tray below.">點擊任何項目可加入下方示範外帶清單。</p>
+            <h2 class="sec-title" data-zh="當季餐牌" data-en="Seasonal Ledger">當季餐牌</h2>
+            <p class="sec-note" data-zh="點選任何項目即時加入下方示範外帶單。" data-en="Select any line to add it to the demo pickup tray.">點選任何項目即時加入下方示範外帶單。</p>
           </div>
-          <div class="tabs" role="tablist" aria-label="Menu categories">
+          <div class="tabs" role="tablist">
             <button type="button" class="tab active" role="tab" aria-selected="true" data-cat="all" data-zh="全部" data-en="All">全部</button>
             <button type="button" class="tab" role="tab" aria-selected="false" data-cat="coffee" data-zh="咖啡" data-en="Coffee">咖啡</button>
             <button type="button" class="tab" role="tab" aria-selected="false" data-cat="bakery" data-zh="烘焙" data-en="Bakery">烘焙</button>
           </div>
         </div>
 
-        <div class="menu-grid" id="menu-grid">
-          <button type="button" class="menu-item" data-cat="coffee" data-price="58" data-zh-name="耶加雪菲手沖" data-en-name="Yirgacheffe Pour-Over">
-            <div>
-              <span class="menu-tag">FILTER · SINGLE ORIGIN</span>
-              <h3 data-zh="耶加雪菲手沖" data-en="Yirgacheffe Pour-Over">耶加雪菲手沖</h3>
-              <p data-zh="白桃、佛手柑與清新花香，乾淨通透" data-en="White peach, bergamot, bright floral clarity">白桃、佛手柑與清新花香，乾淨通透</p>
-            </div>
-            <div class="menu-right">
-              <span class="price">HK$58</span>
-              <span class="add-pill" data-zh="+ 加入" data-en="+ Add">+ 加入</span>
-            </div>
+        <div class="ledger">
+          <button type="button" class="menu-row" data-cat="coffee" data-price="58" data-zh-name="耶加雪菲手沖" data-en-name="Yirgacheffe Pour-Over">
+            <span class="mr-num">01</span>
+            <div class="mr-main"><h3 data-zh="耶加雪菲手沖" data-en="Yirgacheffe Pour-Over">耶加雪菲手沖</h3><p data-zh="白桃、佛手柑與乾淨花香" data-en="White peach, bergamot, bright floral finish">白桃、佛手柑與乾淨花香</p></div>
+            <span class="mr-price">HK$58</span>
+            <span class="mr-add">+ ADD</span>
           </button>
-
-          <button type="button" class="menu-item" data-cat="coffee" data-price="52" data-zh-name="冷萃燕麥拿鐵" data-en-name="Cold Brew Oat Latte">
-            <div>
-              <span class="menu-tag">SIGNATURE · ICED</span>
-              <h3 data-zh="冷萃燕麥拿鐵" data-en="Cold Brew Oat Latte">冷萃燕麥拿鐵</h3>
-              <p data-zh="低溫萃取 16 小時，烘烤榛果與燕麥順滑回甘" data-en="16-hour cold brew balanced with silky oat milk">低溫萃取 16 小時，烘烤榛果與燕麥順滑回甘</p>
-            </div>
-            <div class="menu-right">
-              <span class="price">HK$52</span>
-              <span class="add-pill" data-zh="+ 加入" data-en="+ Add">+ 加入</span>
-            </div>
+          <button type="button" class="menu-row" data-cat="coffee" data-price="52" data-zh-name="冷萃燕麥拿鐵" data-en-name="Cold Brew Oat Latte">
+            <span class="mr-num">02</span>
+            <div class="mr-main"><h3 data-zh="冷萃燕麥拿鐵" data-en="Cold Brew Oat Latte">冷萃燕麥拿鐵</h3><p data-zh="16 小時低溫萃取，堅果與燕麥順滑回甘" data-en="16h cold extraction with silky oat milk">16 小時低溫萃取，堅果與燕麥順滑回甘</p></div>
+            <span class="mr-price">HK$52</span>
+            <span class="mr-add">+ ADD</span>
           </button>
-
-          <button type="button" class="menu-item" data-cat="coffee" data-price="48" data-zh-name="髒髒咖啡 Dirty" data-en-name="House Blend Dirty">
-            <div>
-              <span class="menu-tag">ESPRESSO · COLD MILK</span>
-              <h3 data-zh="髒髒咖啡 Dirty" data-en="House Blend Dirty">髒髒咖啡 Dirty</h3>
-              <p data-zh="雙份中深焙濃縮淋於冰鎮鮮奶，朱古力焦糖香氣" data-en="Double ristretto layered over chilled milk with cocoa notes">雙份中深焙濃縮淋於冰鎮鮮奶，朱古力焦糖香氣</p>
-            </div>
-            <div class="menu-right">
-              <span class="price">HK$48</span>
-              <span class="add-pill" data-zh="+ 加入" data-en="+ Add">+ 加入</span>
-            </div>
+          <button type="button" class="menu-row" data-cat="coffee" data-price="48" data-zh-name="髒髒咖啡 Dirty" data-en-name="House Blend Dirty">
+            <span class="mr-num">03</span>
+            <div class="mr-main"><h3 data-zh="髒髒咖啡 Dirty" data-en="House Blend Dirty">髒髒咖啡 Dirty</h3><p data-zh="雙份中深焙濃縮淋於冰鮮奶，可可焦糖香氣" data-en="Double ristretto over chilled milk, cocoa notes">雙份中深焙濃縮淋於冰鮮奶，可可焦糖香氣</p></div>
+            <span class="mr-price">HK$48</span>
+            <span class="mr-add">+ ADD</span>
           </button>
-
-          <button type="button" class="menu-item" data-cat="coffee" data-price="148" data-zh-name="埃塞俄比亞 200g 咖啡豆" data-en-name="Ethiopia 200g Whole Bean">
-            <div>
-              <span class="menu-tag">WHOLE BEAN · 200G</span>
-              <h3 data-zh="埃塞俄比亞 200g 咖啡豆" data-en="Ethiopia 200g Whole Bean">埃塞俄比亞 200g 咖啡豆</h3>
-              <p data-zh="每週二烘焙，可按沖煮方式免費代磨" data-en="Roasted every Tuesday, complimentary custom grind">每週二烘焙，可按沖煮方式免費代磨</p>
-            </div>
-            <div class="menu-right">
-              <span class="price">HK$148</span>
-              <span class="add-pill" data-zh="+ 加入" data-en="+ Add">+ 加入</span>
-            </div>
+          <button type="button" class="menu-row" data-cat="coffee" data-price="148" data-zh-name="埃塞俄比亞 200g 咖啡豆" data-en-name="Ethiopia 200g Whole Bean">
+            <span class="mr-num">04</span>
+            <div class="mr-main"><h3 data-zh="埃塞俄比亞 200g 咖啡豆" data-en="Ethiopia 200g Whole Bean">埃塞俄比亞 200g 咖啡豆</h3><p data-zh="每週二烘焙，按沖煮器具免費代磨" data-en="Roasted Tuesdays, complimentary custom grind">每週二烘焙，按沖煮器具免費代磨</p></div>
+            <span class="mr-price">HK$148</span>
+            <span class="mr-add">+ ADD</span>
           </button>
-
-          <button type="button" class="menu-item" data-cat="bakery" data-price="46" data-zh-name="開心果酥皮牛角" data-en-name="Pistachio Croissant">
-            <div>
-              <span class="menu-tag">BAKED 07:30 DAILY</span>
-              <h3 data-zh="開心果酥皮牛角" data-en="Pistachio Croissant">開心果酥皮牛角</h3>
-              <p data-zh="每日清晨現焗，西西里開心果忌廉香濃微甜" data-en="Baked fresh daily with roasted Sicilian pistachio cream">每日清晨現焗，西西里開心果忌廉香濃微甜</p>
-            </div>
-            <div class="menu-right">
-              <span class="price">HK$46</span>
-              <span class="add-pill" data-zh="+ 加入" data-en="+ Add">+ 加入</span>
-            </div>
+          <button type="button" class="menu-row" data-cat="bakery" data-price="46" data-zh-name="開心果酥皮牛角" data-en-name="Pistachio Croissant">
+            <span class="mr-num">05</span>
+            <div class="mr-main"><h3 data-zh="開心果酥皮牛角" data-en="Pistachio Croissant">開心果酥皮牛角</h3><p data-zh="每日清晨 07:30 現焗，西西里開心果忌廉" data-en="Baked 07:30 daily with roasted pistachio cream">每日清晨 07:30 現焗，西西里開心果忌廉</p></div>
+            <span class="mr-price">HK$46</span>
+            <span class="mr-add">+ ADD</span>
           </button>
-
-          <button type="button" class="menu-item" data-cat="bakery" data-price="54" data-zh-name="焦糖巴斯克蛋糕" data-en-name="Burnt Basque Cheesecake">
-            <div>
-              <span class="menu-tag">LIMITED PORTIONS</span>
-              <h3 data-zh="焦糖巴斯克蛋糕" data-en="Burnt Basque Cheesecake">焦糖巴斯克蛋糕</h3>
-              <p data-zh="半熟流心口感，搭配淺焙手沖最為平衡" data-en="Creamy caramelized center crafted to pair with filter coffee">半熟流心口感，搭配淺焙手沖最為平衡</p>
-            </div>
-            <div class="menu-right">
-              <span class="price">HK$54</span>
-              <span class="add-pill" data-zh="+ 加入" data-en="+ Add">+ 加入</span>
-            </div>
+          <button type="button" class="menu-row" data-cat="bakery" data-price="54" data-zh-name="焦糖巴斯克蛋糕" data-en-name="Burnt Basque Cheesecake">
+            <span class="mr-num">06</span>
+            <div class="mr-main"><h3 data-zh="焦糖巴斯克蛋糕" data-en="Burnt Basque Cheesecake">焦糖巴斯克蛋糕</h3><p data-zh="半熟流心口感，搭配淺焙手沖最為平衡" data-en="Soft caramelized center paired for filter coffee">半熟流心口感，搭配淺焙手沖最為平衡</p></div>
+            <span class="mr-price">HK$54</span>
+            <span class="mr-add">+ ADD</span>
           </button>
         </div>
 
-        <div class="order-tray" aria-live="polite">
-          <div class="order-meta">
+        <div class="tray" aria-live="polite">
+          <div class="tray-meta">
             <strong id="order-summary">示範點單：0 件 · HK$0</strong>
-            <span id="order-detail" data-zh="尚未選擇餐牌項目" data-en="No items selected yet">尚未選擇餐牌項目</span>
+            <span id="order-detail" data-zh="點擊上方任何一行加入" data-en="Tap any row above to add">點擊上方任何一行加入</span>
           </div>
-          <div class="order-actions">
-            <button type="button" class="btn btn-outline" id="clear-order" style="padding:9px 16px;font-size:13px;" data-zh="清空" data-en="Clear">清空</button>
-            <button type="button" class="btn" id="submit-order" style="padding:9px 18px;font-size:13px;" data-zh="模擬外帶下單" data-en="Test Pickup Order">模擬外帶下單</button>
+          <div class="tray-btns">
+            <button type="button" class="btn btn-sm btn-ghost" id="clear-order" data-zh="清空" data-en="Clear">清空</button>
+            <button type="button" class="btn btn-sm" id="submit-order" data-zh="模擬外帶下單" data-en="Test Pickup">模擬外帶下單</button>
           </div>
         </div>
       </section>
 
-      <section id="story">
-        <div class="story-grid">
+      <section id="visit">
+        <div class="split-2">
           <div>
-            <h2 class="sec-title" style="margin-bottom:16px;" data-zh="只做好一件事：每日新鮮烘焙" data-en="One focus: fresh daily roasting">只做好一件事：每日新鮮烘焙</h2>
-            <p style="color:var(--muted);margin:0;" data-zh="我們相信一杯好咖啡唔需要繁複裝飾。由選豆、養豆到水溫控制，每個細節都保持克制與穩定。" data-en="Great coffee needs no noise—just careful sourcing, resting, and water precision.">我們相信一杯好咖啡唔需要繁複裝飾。由選豆、養豆到水溫控制，每個細節都保持克制與穩定。</p>
+            <h2 class="sec-title" style="margin-bottom:14px;" data-zh="每日新鮮小批烘焙" data-en="Fresh Small-Batch Daily">每日新鮮小批烘焙</h2>
+            <p style="color:var(--muted);margin:0;max-width:42ch;" data-zh="一杯好咖啡唔需要多餘修飾。由選豆、養豆到水溫控制，每個細節保持克制同穩定。" data-en="Good coffee needs no clutter—only disciplined sourcing, resting, and water temperature.">一杯好咖啡唔需要多餘修飾。由選豆、養豆到水溫控制，每個細節保持克制同穩定。</p>
           </div>
-          <div id="visit">
-            <div class="info-row"><span data-zh="地址" data-en="Address">地址</span><span data-zh="上環普仁街 18 號地下" data-en="G/F, 18 Po Yan Street, Sheung Wan">上環普仁街 18 號地下</span></div>
-            <div class="info-row"><span data-zh="營業時間" data-en="Hours">營業時間</span><span>08:00 – 18:00</span></div>
-            <div class="info-row"><span data-zh="外帶預訂" data-en="Pickup">外帶預訂</span><span>WhatsApp +852 5743 7680</span></div>
+          <div>
+            <div class="info-row"><span>ADDRESS</span><span data-zh="上環普仁街 18 號地下" data-en="G/F, 18 Po Yan St, Sheung Wan">上環普仁街 18 號地下</span></div>
+            <div class="info-row"><span>HOURS</span><span>08:00 – 18:00</span></div>
+            <div class="info-row"><span>PICKUP</span><span>WhatsApp +852 5743 7680</span></div>
           </div>
         </div>
       </section>
     </main>
-
-    <footer>
-      <span>ROAST. Hong Kong</span>
-      <span>Concept demo built by POISON L.HK STUDIO</span>
-    </footer>
+    <footer><span>ROAST. SHEUNG WAN</span><span>CONCEPT DEMO · POISON L.HK STUDIO</span></footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -325,91 +271,42 @@
     try { if (localStorage.getItem("poison_l_hk_studio_lang") === "en") lang = "en"; } catch (e) {}
     const order = [];
     const toast = document.getElementById("toast");
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(window._tt);
-      window._tt = setTimeout(() => toast.classList.remove("show"), 2200);
-    }
-
+    function showToast(m) { toast.textContent = m; toast.classList.add("show"); clearTimeout(window._t); window._t = setTimeout(() => toast.classList.remove("show"), 2000); }
     function renderOrder() {
       const total = order.reduce((s, x) => s + x.price, 0);
-      const count = order.length;
-      document.getElementById("order-summary").textContent =
-        lang === "zh" ? `示範點單：${count} 件 · HK$${total}` : `Demo Tray: ${count} item${count === 1 ? "" : "s"} · HK$${total}`;
-      const detail = document.getElementById("order-detail");
-      if (!count) {
-        detail.textContent = lang === "zh" ? "尚未選擇餐牌項目" : "No items selected yet";
-      } else {
-        const names = order.map(x => lang === "zh" ? x.zh : x.en);
-        detail.textContent = names.slice(-3).join(" · ") + (names.length > 3 ? (lang === "zh" ? ` 等 ${names.length} 項` : ` (+${names.length - 3} more)`) : "");
-      }
+      document.getElementById("order-summary").textContent = lang === "zh" ? `示範點單：${order.length} 件 · HK$${total}` : `Demo Tray: ${order.length} item${order.length === 1 ? "" : "s"} · HK$${total}`;
+      document.getElementById("order-detail").textContent = order.length ? order.map(x => lang === "zh" ? x.zh : x.en).slice(-3).join(" / ") : (lang === "zh" ? "點擊上方任何一行加入" : "Tap any row above to add");
     }
-
     function applyLang(l) {
-      lang = l;
-      try { localStorage.setItem("poison_l_hk_studio_lang", l); } catch (e) {}
+      lang = l; try { localStorage.setItem("poison_l_hk_studio_lang", l); } catch (e) {}
       document.documentElement.lang = l === "zh" ? "zh-HK" : "en";
       document.getElementById("lang-toggle").textContent = l === "zh" ? "EN" : "繁";
-      document.querySelectorAll("[data-zh]").forEach(el => {
-        if (el.id === "order-detail" && order.length > 0) return;
-        el.innerHTML = el.dataset[l];
-      });
-      if (window.self !== window.top) {
-        const back = document.getElementById("demo-back");
-        if (back) back.textContent = l === "zh" ? "關閉預覽" : "Close Preview";
-      }
+      document.querySelectorAll("[data-zh]").forEach(el => { if (el.id === "order-detail" && order.length) return; el.innerHTML = el.dataset[l]; });
+      if (window.self !== window.top) { const b = document.getElementById("demo-back"); if (b) b.textContent = l === "zh" ? "關閉預覽" : "Close"; }
       renderOrder();
     }
-
-    // Iframe-safe back link
     if (window.self !== window.top) {
       const back = document.getElementById("demo-back");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.id = "demo-back";
-      btn.textContent = lang === "zh" ? "關閉預覽" : "Close Preview";
+      const btn = document.createElement("button"); btn.type = "button"; btn.id = "demo-back";
       btn.addEventListener("click", () => window.parent.postMessage({ type: "poison-close-demo" }, "*"));
       back.replaceWith(btn);
     }
-
     document.getElementById("lang-toggle").addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
-
     document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach(b => {
-        const active = b === btn;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-selected", active ? "true" : "false");
-      });
+      document.querySelectorAll(".tab").forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
       const cat = btn.dataset.cat;
-      document.querySelectorAll(".menu-item").forEach(it => {
-        it.style.display = (cat === "all" || it.dataset.cat === cat) ? "flex" : "none";
-      });
+      document.querySelectorAll(".menu-row").forEach(r => { r.style.display = (cat === "all" || r.dataset.cat === cat) ? "grid" : "none"; });
     }));
-
-    document.querySelectorAll(".menu-item").forEach(it => it.addEventListener("click", () => {
-      const entry = { zh: it.dataset.zhName, en: it.dataset.enName, price: Number(it.dataset.price || 0) };
-      order.push(entry);
-      renderOrder();
-      showToast((lang === "zh" ? "已加入示範點單：" : "Added to demo tray: ") + (lang === "zh" ? entry.zh : entry.en));
+    document.querySelectorAll(".menu-row").forEach(r => r.addEventListener("click", () => {
+      const x = { zh: r.dataset.zhName, en: r.dataset.enName, price: Number(r.dataset.price) };
+      order.push(x); renderOrder();
+      showToast((lang === "zh" ? "已加入：" : "Added: ") + (lang === "zh" ? x.zh : x.en));
     }));
-
-    document.getElementById("clear-order").addEventListener("click", () => {
-      order.length = 0;
-      renderOrder();
-      showToast(lang === "zh" ? "已清空示範點單" : "Demo tray cleared");
-    });
-
+    document.getElementById("clear-order").addEventListener("click", () => { order.length = 0; renderOrder(); });
     document.getElementById("submit-order").addEventListener("click", () => {
-      if (!order.length) {
-        showToast(lang === "zh" ? "請先點擊上方餐牌加入項目" : "Tap any menu item first");
-        return;
-      }
-      const total = order.reduce((s, x) => s + x.price, 0);
-      showToast(lang === "zh" ? `示範外帶單已建立（${order.length} 件 · HK$${total}）` : `Demo pickup order ready (${order.length} items · HK$${total})`);
+      if (!order.length) return showToast(lang === "zh" ? "請先選擇餐牌項目" : "Select an item first");
+      showToast(lang === "zh" ? `示範外帶單已建立（HK$${order.reduce((s, x) => s + x.price, 0)}）` : `Demo order ready (HK$${order.reduce((s, x) => s + x.price, 0)})`);
     });
-
     applyLang(lang);
   </script>
 </body>
