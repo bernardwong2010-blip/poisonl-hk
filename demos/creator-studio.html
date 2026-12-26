@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Studio — KOL 媒體包 | Demo by POISON L.HK STUDIO</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root {
+      --bg: #0D0D0D;
+      --surface: #161616;
+      --surface-hi: #1D1D20;
+      --ink: #FFFFFF;
+      --muted: #A1A1AA;
+      --border: #262626;
+      --accent: #FF5A1F;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans CJK HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .demo-bar {
+      background: #000000; color: #D4D4D8; font-size: 12px; padding: 9px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .demo-bar a, .demo-bar button {
+      color: #FFFFFF; text-decoration: none; font-weight: 600;
+      background: transparent; border: none; font: inherit; cursor: pointer; padding: 0;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border); padding: 20px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .logo { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+    .lang-btn {
+      border: 1px solid var(--border); background: transparent; color: var(--ink);
+      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--ink); }
+    .hero {
+      padding: 76px 0; display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px; align-items: center; border-bottom: 1px solid var(--border);
+    }
+    .eyebrow { font-size: 12px; letter-spacing: 0.14em; color: var(--accent); font-weight: 700; margin-bottom: 14px; }
+    h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 20px; }
+    .lead { font-size: 16px; color: var(--muted); max-width: 44ch; margin: 0 0 28px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--ink); color: #0A0A0A; padding: 13px 24px; border-radius: 999px;
+      text-decoration: none; font-size: 14px; font-weight: 700; border: 1px solid var(--ink);
+      cursor: pointer; transition: opacity 0.18s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .phone-frame {
+      border: 1px solid var(--border); background: linear-gradient(160deg, #1B1B1F 0%, #101012 100%);
+      border-radius: 28px; padding: 22px; aspect-ratio: 9 / 14; max-width: 292px;
+      margin: 0 auto; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 28px 60px -30px rgba(0, 0, 0, 0.9);
+    }
+    .reel-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+    .reel-bar { height: 3px; background: rgba(255, 255, 255, 0.2); border-radius: 999px; overflow: hidden; }
+    .reel-bar.active { background: var(--accent); }
+    .reel-tabs { display: flex; gap: 6px; margin-top: 16px; }
+    .reel-tab {
+      flex: 1; padding: 7px 6px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03); color: var(--muted); font-size: 11px;
+      font-weight: 700; cursor: pointer;
+    }
+    .reel-tab.active { border-color: var(--accent); color: var(--ink); background: rgba(255, 90, 31, 0.14); }
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    h2.sec-title { font-size: 28px; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sec-sub { font-size: 14px; color: var(--muted); margin: 0 0 28px; }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .tier {
+      text-align: left; width: 100%; font-family: inherit; color: inherit;
+      border: 1px solid var(--border); background: var(--surface); border-radius: 16px;
+      padding: 24px; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .tier.active, .tier:hover { border-color: var(--ink); background: var(--surface-hi); }
+    .tier-idx { font-size: 11px; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .tier h3 { margin: 0 0 8px; font-size: 17px; }
+    .tier p { margin: 0; font-size: 13px; color: var(--muted); }
+    .scope-strip {
+      margin-top: 20px; border: 1px solid var(--border); background: var(--surface);
+      border-radius: 14px; padding: 18px 22px; display: flex; justify-content: space-between;
+      align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px;
+    }
+    .scope-strip span { color: var(--muted); }
+    footer {
+      padding: 36px 0; font-size: 13px; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: #FFFFFF; color: #0A0A0A; padding: 10px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 40;
+      max-width: calc(100vw - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 760px) {
+      .hero, .tier-grid { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span data-zh="Creator Studio — 示範概念網站（POISON L.HK STUDIO）" data-en="Creator Studio — Concept Demo (POISON L.HK STUDIO)">Creator Studio — 示範概念網站（POISON L.HK STUDIO）</span>
+    <a id="demo-back" href="../index.html#work" data-zh="返回主頁" data-en="Back to Studio">返回主頁</a>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <a href="#top" class="logo">CREATOR STUDIO</a>
+      <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">EN</button>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <div>
+          <div class="eyebrow" data-zh="HONG KONG · 商業內容合作" data-en="HONG KONG · BRAND PARTNERSHIPS">HONG KONG · 商業內容合作</div>
+          <h1 data-zh="用短片講好<br>你個品牌故事。" data-en="Short-form stories<br>built for brands.">用短片講好<br>你個品牌故事。</h1>
+          <p class="lead" data-zh="專注香港粵語生活、數碼同餐飲短片創作。清晰合作方案與一鍵複製聯絡方式，方便品牌團隊直接對接。" data-en="Cantonese lifestyle, tech, and dining creator media kit with clean collaboration scopes and direct contact.">專注香港粵語生活、數碼同餐飲短片創作。清晰合作方案與一鍵複製聯絡方式，方便品牌團隊直接對接。</p>
+          <div class="cta-row">
+            <button type="button" class="btn" id="copy-email" data-zh="複製合作電郵" data-en="Copy Booking Email">複製合作電郵</button>
+            <a href="#formats" class="btn btn-ghost" data-zh="查看合作形式" data-en="View Formats">查看合作形式</a>
+          </div>
+        </div>
+
+        <aside class="phone-frame" aria-label="9:16 Reels Showcase">
+          <div>
+            <div class="reel-bars" id="reel-bars">
+              <div class="reel-bar active"></div>
+              <div class="reel-bar"></div>
+              <div class="reel-bar"></div>
+            </div>
+            <div style="font-size:11px;color:var(--accent);font-weight:700;letter-spacing:0.1em;" id="reel-cat">01 · DINING REEL</div>
+          </div>
+          <div>
+            <div style="font-size:21px;font-weight:800;line-height:1.25;margin-bottom:8px;" id="reel-title">上環小店手沖 30 秒探店</div>
+            <div style="font-size:13px;color:var(--muted);" id="reel-desc">實景節奏剪輯 · 粵語旁白 · 高辨識度字幕</div>
+          </div>
+          <div>
+            <div style="border-top:1px solid var(--border);padding-top:12px;font-size:12px;color:var(--muted);">@creator.hk · 9:16 Vertical</div>
+            <div class="reel-tabs" role="tablist" aria-label="Sample reels">
+              <button type="button" class="reel-tab active" role="tab" aria-selected="true" data-reel="0">01</button>
+              <button type="button" class="reel-tab" role="tab" aria-selected="false" data-reel="1">02</button>
+              <button type="button" class="reel-tab" role="tab" aria-selected="false" data-reel="2">03</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="formats">
+        <h2 class="sec-title" data-zh="合作形式" data-en="Collaboration Formats">合作形式</h2>
+        <p class="sec-sub" data-zh="點擊切換不同合作方案，即時預覽交付細節與建議週期。" data-en="Select a format to preview deliverables and typical turnaround.">點擊切換不同合作方案，即時預覽交付細節與建議週期。</p>
+        <div class="tier-grid">
+          <button type="button" class="tier active" aria-pressed="true" data-idx="0">
+            <div class="tier-idx">FORMAT 01</div>
+            <h3 data-zh="限時動態組合" data-en="Story Sequence">限時動態組合</h3>
+            <p data-zh="3–5 則垂直圖文與連結導流，適合新品預熱與活動提醒。" data-en="3–5 vertical story frames with direct link stickers for launches.">3–5 則垂直圖文與連結導流，適合新品預熱與活動提醒。</p>
+          </button>
+          <button type="button" class="tier" aria-pressed="false" data-idx="1">
+            <div class="tier-idx">FORMAT 02</div>
+            <h3 data-zh="單條主題 Reels" data-en="Dedicated Reel">單條主題 Reels</h3>
+            <p data-zh="度身腳本、實景拍攝與剪輯，完整呈現產品重點與賣點。" data-en="Custom script, shoot, edit, and caption package for core products.">度身腳本、實景拍攝與剪輯，完整呈現產品重點與賣點。</p>
+          </button>
+          <button type="button" class="tier" aria-pressed="false" data-idx="2">
+            <div class="tier-idx">FORMAT 03</div>
+            <h3 data-zh="季度長期合作" data-en="Monthly Series">季度長期合作</h3>
+            <p data-zh="持續產出品牌系列短片，維持穩定記憶點與曝光節奏。" data-en="Ongoing monthly short-form production for consistent brand recall.">持續產出品牌系列短片，維持穩定記憶點與曝光節奏。</p>
+          </button>
+        </div>
+
+        <div class="scope-strip" aria-live="polite">
+          <strong id="scope-title">限時動態組合 · 交付內容</strong>
+          <span id="scope-detail">3–5 則 9:16 圖文／短片 + 1 輪文字確認 + 3–5 日內發佈</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Creator Studio · HK</span>
+      <span>Concept demo built by POISON L.HK STUDIO</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DEMO_EMAIL = "collab@creator-studio.hk";
+    let lang = "zh";
+    try { if (localStorage.getItem("poison_l_hk_studio_lang") === "en") lang = "en"; } catch (e) {}
+    let activeReel = 0;
+    let activeTier = 0;
+
+    const REELS = [
+      {
+        cat: "01 · DINING REEL",
+        zhT: "上環小店手沖 30 秒探店",
+        enT: "30s Sheung Wan Roastery Feature",
+        zhD: "實景節奏剪輯 · 粵語旁白 · 高辨識度字幕",
+        enD: "Paced location cut · Cantonese VO · Crisp captions"
+      },
+      {
+        cat: "02 · BEAUTY REVIEW",
+        zhT: "中環輕醫美初次體驗紀錄",
+        enT: "First-Visit Skin Clinic Walkthrough",
+        zhD: "真實流程拆解 · 溫和光影色調 · 透明價錢資訊",
+        enD: "Honest walkthrough · Calm color grade · Clear pricing"
+      },
+      {
+        cat: "03 · TECH & DESK",
+        zhT: "香港蝸居極簡工作枱改造",
+        enT: "Compact HK Minimal Desk Setup",
+        zhD: "開箱細節特寫 · 乾淨聲效 · 適合數碼品牌植入",
+        enD: "Macro product shots · Clean foley · Native brand fit"
+      }
+    ];
+
+    const SCOPES = [
+      {
+        zhT: "限時動態組合 · 交付內容",
+        enT: "Story Sequence · Deliverables",
+        zhD: "3–5 則 9:16 圖文／短片 + 1 輪文字確認 + 3–5 日內發佈",
+        enD: "3–5 vertical frames + 1 copy check + publish within 3–5 days"
+      },
+      {
+        zhT: "單條主題 Reels · 交付內容",
+        enT: "Dedicated Reel · Deliverables",
+        zhD: "30–60 秒直式短片 + 粵語字幕與配音 + IG / Shorts 同步發佈",
+        enD: "30–60s vertical film + Cantonese captions/VO + IG & Shorts cross-post"
+      },
+      {
+        zhT: "季度長期合作 · 交付內容",
+        enT: "Monthly Series · Deliverables",
+        zhD: "每月 2–4 條系列短片 + 品牌視覺統一節奏 + 優先檔期安排",
+        enD: "2–4 monthly episodes + cohesive visual tone + priority scheduling"
+      }
+    ];
+
+    const toast = document.getElementById("toast");
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function renderReel() {
+      const r = REELS[activeReel];
+      document.getElementById("reel-cat").textContent = r.cat;
+      document.getElementById("reel-title").textContent = lang === "zh" ? r.zhT : r.enT;
+      document.getElementById("reel-desc").textContent = lang === "zh" ? r.zhD : r.enD;
+      document.querySelectorAll("#reel-bars .reel-bar").forEach((bar, i) => bar.classList.toggle("active", i === activeReel));
+      document.querySelectorAll(".reel-tab").forEach((tab, i) => {
+        const active = i === activeReel;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
+
+    function renderScope() {
+      const s = SCOPES[activeTier];
+      document.getElementById("scope-title").textContent = lang === "zh" ? s.zhT : s.enT;
+      document.getElementById("scope-detail").textContent = lang === "zh" ? s.zhD : s.enD;
+    }
+
+    function applyLang(l) {
+      lang = l;
+      try { localStorage.setItem("poison_l_hk_studio_lang", l); } catch (e) {}
+      document.documentElement.lang = l === "zh" ? "zh-HK" : "en";
+      document.getElementById("lang-toggle").textContent = l === "zh" ? "EN" : "繁";
+      document.querySelectorAll("[data-zh]").forEach(el => { el.innerHTML = el.dataset[l]; });
+      if (window.self !== window.top) {
+        const back = document.getElementById("demo-back");
+        if (back) back.textContent = l === "zh" ? "關閉預覽" : "Close Preview";
+      }
+      renderReel();
+      renderScope();
+    }
+
+    if (window.self !== window.top) {
+      const back = document.getElementById("demo-back");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "demo-back";
+      btn.textContent = lang === "zh" ? "關閉預覽" : "Close Preview";
+      btn.addEventListener("click", () => window.parent.postMessage({ type: "poison-close-demo" }, "*"));
+      back.replaceWith(btn);
+    }
+
+    document.querySelectorAll(".reel-tab").forEach(tab => tab.addEventListener("click", () => {
+      activeReel = Number(tab.dataset.reel || 0);
+      renderReel();
+    }));
+
+    document.querySelectorAll(".tier").forEach(el => el.addEventListener("click", () => {
+      document.querySelectorAll(".tier").forEach(x => {
+        const active = x === el;
+        x.classList.toggle("active", active);
+        x.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      activeTier = Number(el.dataset.idx || 0);
+      renderScope();
+      showToast((lang === "zh" ? "已選合作形式：" : "Selected: ") + el.querySelector("h3").textContent);
+    }));
+
+    document.getElementById("copy-email").addEventListener("click", () => {
+      navigator.clipboard?.writeText(DEMO_EMAIL).catch(() => {});
+      showToast(lang === "zh" ? `已複製示範電郵：${DEMO_EMAIL}` : `Copied demo email: ${DEMO_EMAIL}`);
+    });
+
+    document.getElementById("lang-toggle").addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
+    applyLang(lang);
+  </script>
+</body>
+</html>

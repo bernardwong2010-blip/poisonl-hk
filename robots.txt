@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bernardwong2010-blip.github.io/poisonl-hk/sitemap.xml

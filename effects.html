@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-theme="mono">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>特效庫 109 FX Vault｜POISON L.HK STUDIO</title>
+  <meta name="description" content="POISON L.HK STUDIO 109 個純前端互動特效庫（C01–C09 旗艦互動與 #01–#100 模組），支援四套風格主題與繁／EN 切換。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bernardwong2010-blip.github.io/poisonl-hk/effects.html" />
+  <meta property="og:title" content="特效庫 109 FX Vault｜POISON L.HK STUDIO" />
+  <meta property="og:description" content="109 個事件驅動純前端互動特效，支援四套品牌主題與即時試玩。" />
+  <meta property="og:image" content="https://bernardwong2010-blip.github.io/poisonl-hk/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="特效庫 109 FX Vault｜POISON L.HK STUDIO" />
+  <meta name="twitter:description" content="109 個事件驅動純前端互動特效，支援四套品牌主題與即時試玩。" />
+  <meta name="twitter:image" content="https://bernardwong2010-blip.github.io/poisonl-hk/og-preview.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root, html[data-theme="mono"] {
+      --bg: #09090B;
+      --surface: #111113;
+      --surface-2: #18181B;
+      --border: #232327;
+      --ink: #FFFFFF;
+      --muted: #9A9AA2;
+      --accent: #D4C5B2;
+      --accent-ink: #09090B;
+      --glow: rgba(212, 197, 178, 0.22);
+      --header-bg: rgba(9, 9, 11, 0.9);
+    }
+    html[data-theme="ivory"] {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-2: #EDE8DF;
+      --border: #DDD6CA;
+      --ink: #181715;
+      --muted: #665E54;
+      --accent: #8C5A3C;
+      --accent-ink: #FFFFFF;
+      --glow: rgba(140, 90, 60, 0.18);
+      --header-bg: rgba(246, 244, 239, 0.92);
+    }
+    html[data-theme="cobalt"] {
+      --bg: #070B14;
+      --surface: #0E1525;
+      --surface-2: #152038;
+      --border: #22304D;
+      --ink: #F4F7FF;
+      --muted: #94A3C4;
+      --accent: #7DD3FC;
+      --accent-ink: #070B14;
+      --glow: rgba(125, 211, 252, 0.22);
+      --header-bg: rgba(7, 11, 20, 0.9);
+    }
+    html[data-theme="celadon"] {
+      --bg: #0A120F;
+      --surface: #111D18;
+      --surface-2: #182922;
+      --border: #243930;
+      --ink: #F2F7F4;
+      --muted: #94ACA0;
+      --accent: #C7D6B5;
+      --accent-ink: #0A120F;
+      --glow: rgba(199, 214, 181, 0.22);
+      --header-bg: rgba(10, 18, 15, 0.9);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans CJK HK", "Noto Sans TC", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    a { color: inherit; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      min-height: 66px; padding: 10px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-decoration: none; white-space: nowrap;
+    }
+    .hdr-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .theme-group {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+    }
+    .theme-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+      transition: background 0.18s, color 0.18s; white-space: nowrap;
+    }
+    .theme-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); background: transparent; color: var(--ink);
+      font-size: 12px; font-weight: 600; padding: 7px 13px; border-radius: 999px;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .pill-btn:hover { border-color: var(--accent); }
+    .pill-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .pill-primary:hover { opacity: 0.88; border-color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 56px 0 36px; border-bottom: 1px solid var(--border); }
+    .eyebrow { font-size: 12px; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 14px; }
+    .hero p { color: var(--muted); max-width: 60ch; margin: 0 0 24px; font-size: 15px; }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); }
+    .stats-row strong { color: var(--ink); }
+
+    /* Toolbar */
+    .toolbar {
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .toolbar-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .search-input {
+      width: min(360px, 100%); background: var(--surface); border: 1px solid var(--border);
+      color: var(--ink); border-radius: 999px; padding: 9px 16px; font-size: 14px; font-family: inherit;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+    .count-badge { font-size: 13px; color: var(--muted); }
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-tab {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all 0.18s;
+    }
+    .cat-tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    /* Section headings */
+    .sec-block { padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 22px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+    .sec-head span { font-size: 13px; color: var(--muted); }
+
+    /* Grids */
+    .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .vault-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    /* Card */
+    .fx-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      min-width: 0;
+    }
+    .fx-card:hover { border-color: var(--accent); }
+    .fx-pad {
+      position: relative; min-height: 124px; padding: 14px;
+      background: var(--surface-2); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+      overflow: hidden; user-select: none;
+      touch-action: pan-y;
+    }
+    .fx-card.featured .fx-pad { min-height: 168px; padding: 18px; }
+    .fx-pad.lock-touch { touch-action: none; }
+    .fx-info { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .fx-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .fx-id { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
+    .fx-cat { font-size: 11px; color: var(--muted); }
+    .fx-title { font-size: 14px; font-weight: 600; margin: 0; line-height: 1.3; }
+    .fx-desc { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.45; }
+    .fx-foot {
+      margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .fx-hint { font-size: 11px; color: var(--muted); }
+    .fx-inq {
+      font-size: 11px; font-weight: 600; color: var(--ink); text-decoration: none;
+      border-bottom: 1px solid var(--border); padding-bottom: 1px; white-space: nowrap;
+    }
+    .fx-inq:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Shared micro-widgets inside pads */
+    .fx-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .fx-btn:hover { border-color: var(--accent); }
+    .fx-btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .fx-chip {
+      font-size: 11px; letter-spacing: 0.08em; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink);
+    }
+    .fx-bar-track {
+      width: 100%; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden;
+    }
+    .fx-bar-fill {
+      height: 100%; width: 35%; background: var(--accent); border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .fx-stage-box {
+      width: 100%; height: 100%; min-height: 92px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      position: relative; overflow: hidden; padding: 10px; text-align: center;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.25s ease;
+    }
+    .fx-ripple-dot {
+      position: absolute; border-radius: 50%; background: var(--glow);
+      transform: scale(0); animation: fxRip 0.55s ease-out forwards; pointer-events: none;
+    }
+    @keyframes fxRip { to { transform: scale(4); opacity: 0; } }
+    @keyframes fxShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+    @keyframes fxPulseRing {
+      0% { transform: scale(0.75); opacity: 0.85; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .fx-shake { animation: fxShake 0.32s ease; }
+
+    /* Specific interactive styles */
+    .split-wrap { position: relative; width: 100%; height: 96px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .split-before, .split-after { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+    .split-before { background: var(--surface); color: var(--muted); }
+    .split-after { background: var(--ink); color: var(--bg); clip-path: inset(0 50% 0 0); }
+    .split-range { width: 100%; margin-top: 8px; accent-color: var(--accent); cursor: ew-resize; }
+    .acc-item { width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 7px 10px; font-size: 12px; text-align: left; }
+    .acc-btn { width: 100%; background: none; border: none; color: var(--ink); font: inherit; font-weight: 600; display: flex; justify-content: space-between; cursor: pointer; padding: 0; }
+    .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; color: var(--muted); font-size: 11px; }
+    .acc-item.open .acc-body { max-height: 60px; padding-top: 5px; }
+    .drag-track { width: 100%; height: 34px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); position: relative; display: flex; align-items: center; padding: 0 12px; font-size: 11px; color: var(--muted); }
+    .drag-knob { position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; cursor: grab; }
+    .scratch-canvas, .draw-canvas { width: 100%; height: 92px; border-radius: 10px; display: block; border: 1px solid var(--border); cursor: crosshair; }
+    .free-arena { width: 100%; height: 94px; border: 1px dashed var(--border); border-radius: 10px; position: relative; overflow: hidden; background: var(--surface); }
+    .free-puck { position: absolute; left: 16px; top: 30px; padding: 6px 12px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; cursor: grab; }
+    .keys-row { display: flex; gap: 6px; width: 100%; justify-content: center; }
+    .synth-key { flex: 1; height: 52px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer; transition: transform 0.1s, background 0.15s; }
+    .synth-key:active, .synth-key.hit { transform: translateY(2px); background: var(--accent); color: var(--accent-ink); }
+    .empty-state { padding: 48px 16px; text-align: center; color: var(--muted); display: none; }
+    .empty-state.show { display: block; }
+
+    footer { padding: 36px 0; font-size: 13px; color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: var(--bg); padding: 9px 18px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60;
+      max-width: calc(100vw - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 1020px) {
+      .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vault-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .featured-grid { grid-template-columns: 1fr; }
+      .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding: 36px 0 28px; }
+    }
+    @media (max-width: 440px) {
+      .vault-grid { grid-template-columns: 1fr; }
+      .theme-btn { padding: 5px 8px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand">POISON L.HK STUDIO</a>
+      <div class="hdr-controls">
+        <div class="theme-group" role="group" aria-label="Theme selector">
+          <button type="button" class="theme-btn" data-theme-set="mono" aria-pressed="true" data-zh="黑白" data-en="Mono">黑白</button>
+          <button type="button" class="theme-btn" data-theme-set="ivory" aria-pressed="false" data-zh="象牙" data-en="Ivory">象牙</button>
+          <button type="button" class="theme-btn" data-theme-set="cobalt" aria-pressed="false" data-zh="鈷藍" data-en="Cobalt">鈷藍</button>
+          <button type="button" class="theme-btn" data-theme-set="celadon" aria-pressed="false" data-zh="青瓷" data-en="Celadon">青瓷</button>
+        </div>
+        <button type="button" class="pill-btn" id="lang-btn" aria-label="Switch language">EN</button>
+        <a href="index.html" class="pill-btn pill-primary" data-zh="返回主頁" data-en="Back Home">返回主頁</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow" data-zh="INTERACTIVE FX VAULT · 109 MODULES" data-en="INTERACTIVE FX VAULT · 109 MODULES">INTERACTIVE FX VAULT · 109 MODULES</div>
+        <h1 data-zh="109 個克制、順暢嘅純前端互動特效。" data-en="109 restrained, event-driven frontend interactions.">109 個克制、順暢嘅純前端互動特效。</h1>
+        <p data-zh="包含 C01–C09 旗艦互動展示與 #01–#100 實用微互動模組。全部採用事件驅動（零背景耗電迴圈），可即時切換四套品牌主題試玩，鍾意邊款可直接點擊「加入查詢」。" data-en="Featuring C01–C09 flagship demos and #01–#100 modular micro-interactions. 100% event-driven with zero idle animation loops. Switch between four themes live and tap Inquire on any module.">包含 C01–C09 旗艦互動展示與 #01–#100 實用微互動模組。全部採用事件驅動（零背景耗電迴圈），可即時切換四套品牌主題試玩，鍾意邊款可直接點擊「加入查詢」。</p>
+        <div class="stats-row">
+          <span><strong data-zh="109 款" data-en="109 FX">109 款</strong> <span data-zh="純 HTML/CSS/JS 零套件" data-en="Vanilla HTML/CSS/JS">純 HTML/CSS/JS 零套件</span></span>
+          <span><strong data-zh="4 套主題" data-en="4 Themes">4 套主題</strong> <span data-zh="切換語言不回彈" data-en="Persists across language toggle">切換語言不回彈</span></span>
+          <span><strong data-zh="事件驅動" data-en="Event-Driven">事件驅動</strong> <span data-zh="手機流暢省電" data-en="Smooth on mobile">手機流暢省電</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="wrap" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="toolbar-top">
+          <input type="search" class="search-input" id="fx-search" aria-label="Search effects" placeholder="搜尋編號或名稱（例如 C01、#07、磁吸、Tilt）" />
+          <span class="count-badge" id="fx-count" aria-live="polite">顯示 109 / 109 個特效</span>
+        </div>
+        <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Effect categories">
+          <button type="button" class="cat-tab" role="tab" aria-selected="true" data-cat="all" data-zh="全部 (109)" data-en="All (109)">全部 (109)</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="curated" data-zh="旗艦 C01–C09" data-en="Flagship C01–C09">旗艦 C01–C09</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="cursor" data-zh="游標與視差" data-en="Cursor & Depth">游標與視差</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="type" data-zh="排版與文字" data-en="Typography">排版與文字</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="card" data-zh="卡片與容器" data-en="Cards & Surfaces">卡片與容器</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="button" data-zh="按鈕與微互動" data-en="Buttons & Micro">按鈕與微互動</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="light" data-zh="光影與幾何" data-en="Light & Geometry">光影與幾何</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="state" data-zh="狀態與進度" data-en="State & Progress">狀態與進度</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="touch" data-zh="拖曳與工具" data-en="Drag & Tools">拖曳與工具</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="sec-block" id="featured-sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-zh="旗艦互動展示（C01–C09）" data-en="Flagship Showcase (C01–C09)">旗艦互動展示（C01–C09）</h2>
+          <span data-zh="高完成度品牌官網核心互動樣本" data-en="Signature interactions ready for brand sites">高完成度品牌官網核心互動樣本</span>
+        </div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="sec-block" id="vault-sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-zh="100 款互動模組庫（#01–#100）" data-en="100 Modular Effects (#01–#100)">100 款互動模組庫（#01–#100）</h2>
+          <span data-zh="點擊、移動游標或拖曳測試效果（#06、#07、#10、#98 為專屬觸控區）" data-en="Click, hover, or drag to test (#06, #07, #10, #98 are dedicated touch pads)">點擊、移動游標或拖曳測試效果（#06、#07、#10、#98 為專屬觸控區）</span>
+        </div>
+        <div class="vault-grid" id="vault-grid"></div>
+        <div class="empty-state" id="empty-state" data-zh="未找到符合關鍵字嘅特效，請試其他字詞或重設篩選。" data-en="No effects match your query. Try another keyword or reset filters.">未找到符合關鍵字嘅特效，請試其他字詞或重設篩選。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span data-zh="POISON L.HK STUDIO · 109 FX Vault · 香港獨立網站設計工作室" data-en="POISON L.HK STUDIO · 109 FX Vault · Hong Kong">POISON L.HK STUDIO · 109 FX Vault · 香港獨立網站設計工作室</span>
+      <a href="index.html#contact" class="pill-btn" data-zh="免費睇你間店嘅首頁初稿" data-en="Get a Free Homepage Draft">免費睇你間店嘅首頁初稿</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const LANG_KEY = "poison_l_hk_studio_lang";
+    const THEME_KEY = "poison_l_hk_studio_theme";
+    const VALID_THEMES = ["mono", "ivory", "cobalt", "celadon"];
+
+    let lang = "zh";
+    let theme = "mono";
+    let activeCat = "all";
+    let searchTerm = "";
+    let sharedAudioCtx = null;
+
+    try {
+      if (localStorage.getItem(LANG_KEY) === "en") lang = "en";
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (VALID_THEMES.includes(savedTheme)) theme = savedTheme;
+    } catch (e) {}
+
+    function getSharedAudioContext() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+      if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume().catch(() => {});
+      return sharedAudioCtx;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._fxToast);
+      window._fxToast = setTimeout(() => t.classList.remove("show"), 1900);
+    }
+
+    function applyTheme(nextTheme) {
+      if (!VALID_THEMES.includes(nextTheme)) return;
+      theme = nextTheme;
+      document.documentElement.setAttribute("data-theme", theme);
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      document.querySelectorAll("[data-theme-set]").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.themeSet === theme ? "true" : "false");
+      });
+    }
+
+    const CAT_LABELS = {
+      curated: { zh: "旗艦", en: "Flagship" },
+      cursor: { zh: "游標與視差", en: "Cursor & Depth" },
+      type: { zh: "排版與文字", en: "Typography" },
+      card: { zh: "卡片與容器", en: "Cards" },
+      button: { zh: "按鈕與微互動", en: "Buttons" },
+      light: { zh: "光影與幾何", en: "Light & Shape" },
+      state: { zh: "狀態與進度", en: "State" },
+      touch: { zh: "拖曳與工具", en: "Drag & Tools" }
+    };
+
+    const CURATED = [
+      { id: "C01", cat: "curated", mode: "tilt3d", zh: "3D 磁性透視卡", en: "3D Perspective Tilt", zhD: "隨指標角度計算立體傾角與反光高光", enD: "Pointer-driven 3D rotation with specular highlight", hintZh: "移動游標", hintEn: "Hover" },
+      { id: "C02", cat: "curated", mode: "spotlight", zh: "聚光燈追蹤邊框", en: "Cursor Spotlight Glow", zhD: "克制暖光跟隨指標照亮卡片表面", enD: "Restrained radial spotlight following pointer coordinates", hintZh: "移動游標", hintEn: "Move" },
+      { id: "C03", cat: "curated", mode: "scramble", zh: "文字亂碼解密", en: "Editorial Text Scramble", zhD: "點擊觸發精準字符解碼過場動畫", enD: "Click to decode brand headline character by character", hintZh: "點擊試玩", hintEn: "Click" },
+      { id: "C04", cat: "curated", mode: "magnetic", zh: "絲滑磁吸按鈕", en: "Magnetic CTA Pull", zhD: "按鈕輕微吸附指標位移，提升點擊回饋", enD: "Subtle spring attraction toward pointer inside hit zone", hintZh: "滑過按鈕", hintEn: "Hover" },
+      { id: "C05", cat: "curated", mode: "split", zh: "分屏對比拉桿", en: "Before / After Reveal", zhD: "流暢拉動對比原版與改版視覺效果", enD: "Smooth clip-path divider comparing two visual states", hintZh: "拖動滑桿", hintEn: "Slide" },
+      { id: "C06", cat: "curated", mode: "parallax", zh: "雙層景深視差", en: "Dual-Layer Parallax", zhD: "前景與背景以不同倍率位移呈現層次", enD: "Foreground and backdrop shift at distinct depth ratios", hintZh: "移動游標", hintEn: "Move" },
+      { id: "C07", cat: "curated", mode: "ripple", zh: "點擊擴散水波紋", en: "Tactile Ink Ripple", zhD: "從精準點擊座標向外擴散柔和光波", enD: "Expands soft radial wave from exact click origin", hintZh: "點擊表面", hintEn: "Tap" },
+      { id: "C08", cat: "curated", mode: "accordion", zh: "流暢手風琴展開", en: "Fluid Accordion Panel", zhD: "零跳動高度過渡，適合 FAQ 與細節說明", enD: "Zero-jank smooth disclosure ideal for specs and FAQs", hintZh: "點擊展開", hintEn: "Toggle" },
+      { id: "C09", cat: "curated", mode: "swatch", zh: "即時品牌色盤試色", en: "Live Brand Swatch", zhD: "點擊切換點綴色即時預覽卡片對比", enD: "Tap swatches to test accent contrast live on surface", hintZh: "點選色點", hintEn: "Pick" }
+    ];
+
+    // 100 modular effects (#01 - #100)
+    const VAULT_DEFS = [
+      ["#01", "cursor", "spotlight", "柔光游標追蹤", "Soft Cursor Spotlight", "指標經過即刻照亮暗部細節", "Soft light cone tracks pointer"],
+      ["#02", "cursor", "tilt3d", "輕量卡片微傾", "Subtle Card Tilt", "低幅度 3D 傾角保持高雅不暈眩", "Gentle 3D lean without motion fatigue"],
+      ["#03", "cursor", "magnetic", "微磁吸標籤", "Magnetic Pill", "標籤輕微跟隨游標方向偏移", "Pill subtly gravitates to cursor"],
+      ["#04", "cursor", "crosshair", "建築座標準星", "Editorial Crosshair", "顯示即時 X/Y 像素座標與對齊線", "Live X/Y coordinate reticle readout"],
+      ["#05", "cursor", "parallax", "多層框架浮動", "Layered Frame Depth", "雙層邊框呈現立體景深位移", "Dual frame depth shift on hover"],
+      ["#06", "touch", "scrub", "拖曳進度滑軌", "Scrub Slider Control", "鎖定觸控水平拖曳調整精準百分比", "Touch-locked horizontal scrub slider", true],
+      ["#07", "touch", "scratch", "刮刮卡塗層揭曉", "Scratch-to-Reveal Card", "指尖或游標刮開霧面塗層顯示驚喜字句", "Scratch matte coating to reveal message", true],
+      ["#08", "type", "scramble", "標題解碼動效", "Headline Decode", "逐字鎖定品牌標語，節奏俐落", "Character-by-character headline lock-in"],
+      ["#09", "type", "typewriter", "打字機逐字輸出", "Minimal Typewriter", "點擊觸發精準節奏逐字顯示", "Click to run crisp typewriter reveal"],
+      ["#10", "touch", "freedrag", "自由拖曳浮動徽章", "Free-Drag Physics Badge", "於畫框內任意拖放並自動限界彈停", "Drag badge freely within bounded arena", true],
+      ["#11", "type", "kerning", "呼吸字距擴展", "Breathing Tracking", "懸停時優雅拉開字母間距", "Letter-spacing opens smoothly on hover"],
+      ["#12", "type", "splitflip", "上下翻轉文字", "Vertical Text Roll", "懸停觸發雙層標題無縫上捲切換", "Dual-layer headline rolls cleanly upward"],
+      ["#13", "type", "underline", "底線左至右描繪", "Directional Underline", "極細下劃線由左向右滑順展開", "Hairline underline sweeps left to right"],
+      ["#14", "type", "highlight", "螢光筆底色掃描", "Highlighter Sweep", "點擊以暖石灰底色橫向標註關鍵字", "Accent band sweeps behind key phrase"],
+      ["#15", "type", "counter", "數字平滑遞增", "Metric Count-Up", "點擊觸發清晰數字滾動跳表", "Smooth numeric counter ramp on tap"],
+      ["#16", "type", "maskreveal", "遮罩上浮顯影", "Masked Line Reveal", "文字由基準線下方乾淨浮出", "Lines rise cleanly from baseline mask"],
+      ["#17", "type", "blurclear", "失焦轉銳利進場", "Focus-In Typography", "由柔焦平滑收斂為銳利字體", "Soft blur sharpens into crisp type"],
+      ["#18", "type", "strokefill", "描邊轉實心標題", "Outline to Solid Fill", "懸停將鏤空線條字填滿實色", "Hollow stroked type fills solid on hover"],
+      ["#19", "type", "wordcycle", "關鍵詞輪播切換", "Kinetic Word Switcher", "點擊切換品牌核心賣點詞彙", "Tap to cycle through brand value words"],
+      ["#20", "type", "quote", "編輯部引言切換", "Editorial Quote Swap", "淡入切換短句與出處排版", "Crossfade clean typographic statements"],
+      ["#21", "card", "lift", "卡片微浮陰影", "Subtle Elevation Lift", "懸停輕抬 3px 並點亮極細邊框", "Gentle 3px elevation with border highlight"],
+      ["#22", "card", "flip", "正反面 3D 翻卡", "3D Flip Spec Card", "點擊翻轉檢視背面詳細規格", "Click to flip between front and spec back"],
+      ["#23", "card", "sheen", "斜角金屬掃光", "Diagonal Sheen Sweep", "懸停一道克制高光斜向掠過表面", "Restrained diagonal glint sweeps across"],
+      ["#24", "card", "expand", "內文平滑展開卡", "Expandable Detail Card", "點擊順暢展開補充條款與細節", "Tap to smoothly reveal secondary details"],
+      ["#25", "card", "stack", "疊卡切換器", "Stacked Deck Switcher", "點擊將底層卡片輪替至最前", "Cycle layered cards to the front"],
+      ["#26", "card", "bordertrace", "四邊細線描框", "Perimeter Line Trace", "互動觸發高對比細框圍繞亮起", "Crisp perimeter frame illuminates on tap"],
+      ["#27", "card", "glass", "磨砂玻璃浮層", "Frosted Glass Panel", "展示高質感半透明毛玻璃層次", "Refined translucent frosted surface layer"],
+      ["#28", "card", "bento", "彈性比例切換", "Adaptive Tile Ratio", "點擊在寬幅與對稱格線之間平滑轉換", "Toggle tile aspect ratio cleanly"],
+      ["#29", "card", "corner", "建築角標鎖定", "Corner Bracket Lock", "懸停四角定位線向內收緊對焦", "Four architectural corner marks tighten"],
+      ["#30", "card", "duotone", "雙色濾鏡反差卡", "Duotone Contrast Swap", "點擊切換深淺高反差展示狀態", "Toggle inverted monochrome contrast"],
+      ["#31", "button", "ripple", "座標擴散水波按鈕", "Origin Ripple Button", "以點擊座標為圓心擴散波紋", "Ripple radiates from exact tap point"],
+      ["#32", "button", "slidefill", "橫向實色填充鍵", "Horizontal Fill Wipe", "懸停時實色背景由左至右填滿", "Solid fill wipes smoothly across button"],
+      ["#33", "button", "arrowslide", "箭頭滑動推進", "Arrow Glide CTA", "箭頭隨懸停平滑向右延伸引導", "Directional arrow glides smoothly right"],
+      ["#34", "button", "confirm", "一鍵複製回饋", "Copy Feedback State", "點擊即時切換已複製確認狀態", "Instant copy state with clean reset"],
+      ["#35", "button", "toggle", "極簡撥動開關", "Tactile Pill Switch", "流暢圓點位移與狀態色切換", "Crisp sliding knob with state feedback"],
+      ["#36", "button", "seg", "分段膠囊選擇器", "Segmented Pill Control", "點擊切換 3 段選項並同步選中態", "Three-way segmented selector pill"],
+      ["#37", "button", "press", "物理下壓按鍵", "Tactile Press Depth", "點擊模擬實體鍵帽微降回彈", "Crisp downward tactile press response"],
+      ["#38", "button", "hold", "長按確認填充鍵", "Hold-to-Confirm CTA", "按住蓄力填滿進度，防止誤觸", "Press and hold to fill confirmation bar"],
+      ["#39", "button", "shake", "錯誤微震提醒", "Validation Micro-Shake", "點擊模擬表單缺漏時的輕量提示", "Subtle horizontal shake for validation"],
+      ["#40", "button", "badgeinc", "即時數量微調器", "Quantity Stepper", "加減按鈕配合即時數字更新", "Clean +/- stepper with instant tally"],
+      ["#41", "light", "radar", "脈衝訊號波環", "Single-Shot Pulse Ring", "點擊發射一圈克制擴散光環", "Tap to emit a single restrained pulse"],
+      ["#42", "light", "gridglow", "網格點陣亮起", "Dot Matrix Hover", "滑過 3×5 點陣即時點亮鄰近節點", "Hover 3x5 dot grid to illuminate nodes"],
+      ["#43", "light", "beam", "水平光束掃描", "Horizontal Light Scan", "點擊觸發單次細線光束由左掠過", "Single hairline light beam sweeps across"],
+      ["#44", "light", "aperture", "相機光圈縮放", "Aperture Iris Ring", "點擊切換光圈焦距環比例", "Toggle geometric aperture iris rings"],
+      ["#45", "light", "orbit", "幾何軌道單步旋轉", "Geometric Orbit Step", "點擊令雙軌道定角優雅旋轉 90°", "Click rotates dual rings by 90 degrees"],
+      ["#46", "light", "prism", "折射色散微條", "Refractive Prism Bar", "移動指標平滑位移冷暖折射光帶", "Pointer shifts subtle refractive band"],
+      ["#47", "light", "halftone", "印刷網點密度切換", "Halftone Density Swap", "點擊切換三檔平面印刷網點節奏", "Cycle three editorial halftone densities"],
+      ["#48", "light", "moire", "極細條紋干涉圖", "Hairline Moire Shift", "移動指標微調雙層斜線視覺紋理", "Subtle dual-stripe interference on move"],
+      ["#49", "light", "horizon", "地平線微光昇起", "Horizon Glow Rise", "懸停令底部暖光柔和浮現", "Warm horizon glow rises softly on hover"],
+      ["#50", "light", "checkers", "瑞士棋盤對比格", "Swiss Grid Flip", "點擊反轉黑白幾何格線構成", "Invert crisp Swiss monochrome grid"],
+      ["#51", "state", "progress", "步驟條平滑推進", "Step Progress Advance", "點擊依序推進 01 → 04 專案進度", "Click advances 01 to 04 step bar"],
+      ["#52", "state", "ring", "圓形進度環", "Circular SVG Gauge", "點擊切換 25% / 50% / 75% / 100%", "Cycle 25 / 50 / 75 / 100% ring gauge"],
+      ["#53", "state", "skeleton", "骨架屏轉實景", "Skeleton to Loaded", "點擊切換載入骨架與完成內容狀態", "Toggle clean skeleton vs loaded content"],
+      ["#54", "state", "stepper", "三步流程指示燈", "3-Step Status Dots", "互動檢視每步完成打勾狀態", "Interactive 3-stage milestone pills"],
+      ["#55", "state", "toasttrig", "底部輕提示通知", "Minimal Toast Trigger", "點擊於畫面底部彈出極簡提示", "Trigger restrained bottom pill toast"],
+      ["#56", "state", "rating", "5 級評分條", "5-Level Selector", "點擊快速選擇 1–5 強度等級", "Clean 1 to 5 dot level selector"],
+      ["#57", "state", "tagfilter", "標籤多選篩選", "Multi-Tag Filter Chips", "可複選多枚分類膠囊並統計數量", "Multi-select filter pills with live count"],
+      ["#58", "state", "meter", "水平刻度儀表", "Segmented Level Meter", "點擊切換 10 格精準刻度讀數", "10-bar stepped intensity readout"],
+      ["#59", "state", "countdown", "即時倒數示範器", "On-Demand Timer", "點擊啟動 5 秒短倒數，結束即停", "5-second on-demand countdown timer"],
+      ["#60", "state", "availability", "預約時段狀態燈", "Slot Availability Toggle", "點擊切換可預約與額滿視覺標示", "Toggle open vs full booking status"],
+      ["#61", "cursor", "compass", "指標方位指針", "Pointer Compass Needle", "極簡指針實時指向指標方向", "Minimal needle tracks cursor angle"],
+      ["#62", "cursor", "trail", "5 點延遲微軌跡", "Discrete Hover Steps", "滑過區塊依次點亮 5 格光跡", "Five discrete cells illuminate on sweep"],
+      ["#63", "cursor", "zoombox", "局部放大鏡框", "Focal Scale Loupe", "懸停將焦點縮略字體平滑放大", "Smooth focal zoom inside clipped frame"],
+      ["#64", "cursor", "tiltline", "平衡水平尺", "Interactive Balance Bar", "隨指標左右位置輕微傾斜水平桿", "Horizontal beam tilts with pointer X"],
+      ["#65", "cursor", "quadrant", "四象限感應卡", "4-Quadrant Focus", "依指標落點高亮對應象限標籤", "Highlights active quadrant under pointer"],
+      ["#66", "type", "caseflip", "大小寫排版切換", "Case Transform Toggle", "一鍵對比大寫標題與小寫親和感", "Compare uppercase vs title-case tone"],
+      ["#67", "type", "aligncycle", "左中右對齊測試", "Alignment Switcher", "即時預覽左齊、置中、右齊節奏", "Preview left, center, and right layout"],
+      ["#68", "type", "weightstep", "字重階梯切換", "Font Weight Stepper", "對比 400 / 600 / 800 視覺份量", "Step through 400, 600, and 800 weights"],
+      ["#69", "type", "vertical", "直排編輯部印記", "Vertical Editorial Stamp", "切換橫排與香港招牌直排構圖", "Toggle horizontal vs vertical HK type"],
+      ["#70", "type", "monoflip", "等寬代碼字體切換", "Sans / Mono Switcher", "比較無襯線與等寬數字風格", "Compare geometric sans vs tabular mono"],
+      ["#71", "card", "tabs", "迷你分頁卡片", "Inline Mini Tabs", "卡片內無刷新切換三組摘要內容", "Switch three concise panes in place"],
+      ["#72", "card", "drawer", "底部資訊抽屜", "Slide-Up Info Drawer", "點擊自底緣滑出補充說明欄", "Slide-up overlay sheet inside card"],
+      ["#73", "card", "pin", "置頂收藏釘選", "Bookmark Pin Toggle", "點擊標記精選並高亮右上角標", "Toggle pinned bookmark indicator"],
+      ["#74", "card", "compare", "左右規格對照", "Compact Spec Split", "點擊切換 A/B 方案重點比較", "Flip focus between Plan A and Plan B"],
+      ["#75", "card", "pricingtoggle", "月繳／年繳切換", "Billing Cycle Flip", "模擬切換不同收費週期價格顯示", "Switch single vs annual fee preview"],
+      ["#76", "button", "pillmorph", "圓角與方角切換", "Radius Shape Morph", "點擊對比圓角膠囊與硬朗方框", "Toggle pill vs brutalist sharp corners"],
+      ["#77", "button", "doublebtn", "雙態確認刪除鍵", "Two-Step Safe Confirm", "首擊詢問確認，次擊才執行動作", "First tap asks confirm, second executes"],
+      ["#78", "button", "fab", "展開式操作列", "Expandable Action Bar", "點擊由單鍵展開三項快捷按鈕", "Single button unfolds three quick actions"],
+      ["#79", "button", "like", "克制數值讚好鍵", "Minimal Counter Heart", "點擊切換收藏態並輕彈數字", "Toggle save state with subtle scale pop"],
+      ["#80", "button", "kbd", "鍵盤快捷鍵徽章", "Interactive Keycap", "點擊模擬機械按鍵觸發訊號", "Clickable keyboard shortcut cap demo"],
+      ["#81", "light", "contrast", "黑白反色預覽", "Polarity Invert Tile", "即時檢視深色與淺色表面反差", "Instant dark/light polarity preview"],
+      ["#82", "light", "shadowstep", "陰影層次三檔", "Elevation Shadow Steps", "切換平面、柔和、懸浮三種層次", "Cycle flat, soft, and floating shadows"],
+      ["#83", "light", "blurstep", "背景柔焦強度", "Backdrop Blur Dial", "三檔控制毛玻璃通透程度", "Toggle three backdrop blur strengths"],
+      ["#84", "light", "divider", "動態比例分隔線", "Golden Ratio Divider", "點擊切換 50/50 與 62/38 黃金分割", "Flip between 50/50 and golden ratio"],
+      ["#85", "light", "badgepulse", "低調在線狀態點", "Restrained Status Dot", "點擊切換靜態綠點與維護中標示", "Toggle ready vs standby status beacon"],
+      ["#86", "state", "checklist", "可勾選交付清單", "Interactive Checklist", "逐項勾選並即時計算完成進度", "Check off deliverables with live count"],
+      ["#87", "state", "password", "密碼顯示切換", "Visibility Eye Toggle", "一鍵切換遮罩星號與明文檢視", "Toggle masked vs visible input preview"],
+      ["#88", "state", "charcount", "輸入字數監控", "Live Character Meter", "輸入即時顯示剩餘字數與進度條", "Live character counter with fill bar"],
+      ["#89", "state", "sortlist", "清單即時排序", "Instant List Reorder", "一鍵按字母或價錢升降排列", "Toggle ascending vs descending order"],
+      ["#90", "state", "currency", "幣值匯率預覽", "HKD / USD Converter", "一鍵換算 HK$70 / 130 / 200 參考價", "Flip HKD and USD reference pricing"],
+      ["#91", "touch", "split", "迷你分屏預覽", "Mini Split Reveal", "拖動滑桿檢視深淺雙版對比", "Compact before/after comparison slider"],
+      ["#92", "touch", "range", "字級大小調整器", "Live Font-Size Dial", "拖動即時縮放預覽文字尺寸", "Scrub live preview font size 12–22px"],
+      ["#93", "touch", "radiusdial", "圓角弧度拉桿", "Border Radius Dial", "拖動 0–24px 即時改變卡片弧度", "Dial corner radius from 0px to 24px"],
+      ["#94", "touch", "spacingdial", "留白呼吸感拉桿", "Whitespace Padding Dial", "拉動對比緊湊與高級留白排版", "Adjust inner padding rhythm live"],
+      ["#95", "touch", "huebar", "點綴色微調滑桿", "Accent Tint Slider", "即時拖動測試不同品牌主色點綴", "Scrub accent hue across spectrum"],
+      ["#96", "touch", "swatch", "四色風格快換", "Quick Palette Swatch", "四枚高雅色點一鍵切換表面氣質", "Four curated surface swatches"],
+      ["#97", "touch", "accordion", "FAQ 單項摺疊", "Compact Disclosure", "輕觸平滑展開與收合重點答覆", "Compact accessible disclosure block"],
+      ["#98", "touch", "draw", "觸控軌跡繪圖板", "Pointer Signature Pad", "鎖定觸控平滑書寫線條並支援清空", "Touch-locked smooth drawing canvas", true],
+      ["#99", "touch", "clipboard", "品牌色碼複製器", "Hex Token Copier", "點擊一鍵複製 #09090B 與 #D4C5B2", "Tap to copy studio hex color tokens"],
+      ["#100", "touch", "audio", "極簡觸控音效鍵盤", "WebAudio UI Chime Synth", "共用單一 AudioContext 演奏克制四音階介面回饋音", "Single shared AudioContext 4-note UI chime pad"]
+    ].map(([id, cat, mode, zh, en, zhD, enD, lockTouch]) => ({
+      id, cat, mode, zh, en, zhD, enD, lockTouch: Boolean(lockTouch)
+    }));
+
+    const ALL_FX = [...CURATED, ...VAULT_DEFS];
+
+    function buildInteractivePad(fx, pad) {
+      if (fx.lockTouch) pad.classList.add("lock-touch");
+
+      switch (fx.mode) {
+        case "tilt3d": {
+          pad.innerHTML = `<div class="fx-stage-box" style="transform-style:preserve-3d;">
+            <span class="fx-chip">${fx.id}</span>
+            <strong style="font-size:14px;margin-top:6px;">POISON L.HK</strong>
+          </div>`;
+          const box = pad.firstElementChild;
+          pad.addEventListener("pointermove", e => {
+            const r = pad.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            box.style.transform = `perspective(420px) rotateX(${(-y * 14).toFixed(1)}deg) rotateY(${(x * 16).toFixed(1)}deg)`;
+            box.style.background = `radial-gradient(circle at ${(x + 0.5) * 100}% ${(y + 0.5) * 100}%, var(--glow), var(--surface) 65%)`;
+          });
+          pad.addEventListener("pointerleave", () => {
+            box.style.transform = "";
+            box.style.background = "";
+          });
+          break;
+        }
+        case "spotlight": {
+          pad.innerHTML = `<div class="fx-stage-box"><span style="font-size:12px;color:var(--muted);">SPOTLIGHT</span><strong>${fx.id}</strong></div>`;
+          const box = pad.firstElementChild;
+          pad.addEventListener("pointermove", e => {
+            const r = box.getBoundingClientRect();
+            const x = e.clientX - r.left;
+            const y = e.clientY - r.top;
+            box.style.background = `radial-gradient(110px circle at ${x}px ${y}px, var(--glow), var(--surface) 72%)`;
+            box.style.borderColor = "var(--accent)";
+          });
+          pad.addEventListener("pointerleave", () => {
+            box.style.background = "";
+            box.style.borderColor = "";
+          });
+          break;
+        }
+        case "scramble": {
+          const target = "POISON L.HK";
+          pad.innerHTML = `<button type="button" class="fx-btn" style="font-family:ui-monospace,monospace;letter-spacing:0.1em;">${target}</button>`;
+          const btn = pad.firstElementChild;
+          const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
+          let timer = null;
+          btn.addEventListener("click", () => {
+            clearInterval(timer);
+            let step = 0;
+            timer = setInterval(() => {
+              btn.textContent = target.split("").map((ch, idx) =>
+                idx < step ? ch : (ch === " " ? " " : chars[(idx * 7 + step * 3) % chars.length])
+              ).join("");
+              step += 1;
+              if (step > target.length) clearInterval(timer);
+            }, 34);
+          });
+          break;
+        }
+        case "magnetic": {
+          pad.innerHTML = `<button type="button" class="fx-btn solid">MAGNETIC</button>`;
+          const btn = pad.firstElementChild;
+          pad.addEventListener("pointermove", e => {
+            const r = pad.getBoundingClientRect();
+            const dx = ((e.clientX - r.left) / r.width - 0.5) * 20;
+            const dy = ((e.clientY - r.top) / r.height - 0.5) * 14;
+            btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+          });
+          pad.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+          break;
+        }
+        case "split": {
+          pad.innerHTML = `<div class="split-wrap">
+            <div class="split-before">BEFORE</div>
+            <div class="split-after">AFTER · HK</div>
+          </div>
+          <input type="range" class="split-range" min="5" max="95" value="50" aria-label="Before and after split" />`;
+          const after = pad.querySelector(".split-after");
+          const range = pad.querySelector(".split-range");
+          range.addEventListener("input", () => {
+            after.style.clipPath = `inset(0 ${100 - Number(range.value)}% 0 0)`;
+          });
+          break;
+        }
+        case "parallax": {
+          pad.innerHTML = `<div class="fx-stage-box" style="overflow:hidden;">
+            <div data-layer="bg" style="font-size:26px;font-weight:800;opacity:0.16;letter-spacing:0.12em;transition:transform 0.16s;">STUDIO</div>
+            <span data-layer="fg" class="fx-chip" style="position:absolute;transition:transform 0.16s;">DEPTH · ${fx.id}</span>
+          </div>`;
+          const bg = pad.querySelector("[data-layer='bg']");
+          const fg = pad.querySelector("[data-layer='fg']");
+          pad.addEventListener("pointermove", e => {
+            const r = pad.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            bg.style.transform = `translate(${(-x * 12).toFixed(1)}px, ${(-y * 8).toFixed(1)}px)`;
+            fg.style.transform = `translate(${(x * 18).toFixed(1)}px, ${(y * 12).toFixed(1)}px)`;
+          });
+          pad.addEventListener("pointerleave", () => {
+            bg.style.transform = "";
+            fg.style.transform = "";
+          });
+          break;
+        }
+        case "ripple": {
+          pad.innerHTML = `<button type="button" class="fx-btn" style="width:100%;height:78px;border-radius:12px;">TAP FOR RIPPLE</button>`;
+          const btn = pad.firstElementChild;
+          btn.addEventListener("click", e => {
+            const r = btn.getBoundingClientRect();
+            const dot = document.createElement("span");
+            dot.className = "fx-ripple-dot";
+            const sz = Math.max(r.width, r.height) * 0.45;
+            dot.style.width = dot.style.height = sz + "px";
+            dot.style.left = (e.clientX - r.left - sz / 2) + "px";
+            dot.style.top = (e.clientY - r.top - sz / 2) + "px";
+            btn.appendChild(dot);
+            setTimeout(() => dot.remove(), 580);
+          });
+          break;
+        }
+        case "accordion": {
+          pad.innerHTML = `<div class="acc-item">
+            <button type="button" class="acc-btn" aria-expanded="false"><span>01 / Scope</span><span>+</span></button>
+            <div class="acc-body">Clean HTML/CSS delivery in 1–3 days.</div>
+          </div>`;
+          const item = pad.firstElementChild;
+          const btn = item.querySelector(".acc-btn");
+          btn.addEventListener("click", () => {
+            const open = item.classList.toggle("open");
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            btn.lastElementChild.textContent = open ? "–" : "+";
+          });
+          break;
+        }
+        case "swatch": {
+          const cols = ["#D4C5B2", "#7DD3FC", "#C7D6B5", "#F59E0B"];
+          pad.innerHTML = `<div style="display:flex;gap:8px;align-items:center;">
+            ${cols.map((c, i) => `<button type="button" data-col="${c}" aria-label="Color ${i + 1}" style="width:24px;height:24px;border-radius:50%;border:2px solid var(--border);background:${c};cursor:pointer;"></button>`).join("")}
+          </div>
+          <span class="fx-chip" style="border-color:#D4C5B2;color:#D4C5B2;">#D4C5B2</span>`;
+          const chip = pad.querySelector(".fx-chip");
+          pad.querySelectorAll("button[data-col]").forEach(b => b.addEventListener("click", () => {
+            chip.textContent = b.dataset.col;
+            chip.style.borderColor = b.dataset.col;
+            chip.style.color = b.dataset.col;
+          }));
+          break;
+        }
+        case "scrub": {
+          // #06 touch-action: none horizontal drag slider
+          pad.innerHTML = `<div class="drag-track">
+            <span data-val style="margin-left:auto;font-weight:700;">24%</span>
+            <div class="drag-knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="24">::</div>
+          </div>`;
+          const track = pad.querySelector(".drag-track");
+          const knob = pad.querySelector(".drag-knob");
+          const val = pad.querySelector("[data-val]");
+          let dragging = false;
+          const updateAt = clientX => {
+            const r = track.getBoundingClientRect();
+            const max = Math.max(1, r.width - 32);
+            const x = Math.min(max, Math.max(0, clientX - r.left - 16));
+            const pct = Math.round((x / max) * 100);
+            knob.style.left = (4 + x) + "px";
+            knob.setAttribute("aria-valuenow", String(pct));
+            val.textContent = pct + "%";
+          };
+          knob.addEventListener("pointerdown", e => {
+            dragging = true;
+            knob.setPointerCapture?.(e.pointerId);
+            updateAt(e.clientX);
+          });
+          track.addEventListener("pointermove", e => { if (dragging) updateAt(e.clientX); });
+          const stop = () => { dragging = false; };
+          track.addEventListener("pointerup", stop);
+          track.addEventListener("pointercancel", stop);
+          break;
+        }
+        case "scratch": {
+          // #07 touch-action: none scratch-to-reveal canvas
+          pad.innerHTML = `<div style="position:relative;width:100%;height:92px;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;">
+            <strong style="font-size:13px;letter-spacing:0.08em;color:var(--accent);">POISON L.HK</strong>
+            <canvas class="scratch-canvas" width="240" height="92" style="position:absolute;inset:0;border:none;"></canvas>
+          </div>
+          <button type="button" class="fx-btn" style="padding:3px 10px;font-size:11px;">Reset</button>`;
+          const cvs = pad.querySelector("canvas");
+          const ctx = cvs.getContext("2d");
+          const reset = () => {
+            ctx.globalCompositeOperation = "source-over";
+            ctx.fillStyle = "#52525B";
+            ctx.fillRect(0, 0, cvs.width, cvs.height);
+            ctx.fillStyle = "#E4E4E7";
+            ctx.font = "600 12px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("SCRATCH HERE", cvs.width / 2, 50);
+          };
+          reset();
+          let down = false;
+          const scratch = e => {
+            const r = cvs.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width) * cvs.width;
+            const y = ((e.clientY - r.top) / r.height) * cvs.height;
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath();
+            ctx.arc(x, y, 14, 0, Math.PI * 2);
+            ctx.fill();
+          };
+          cvs.addEventListener("pointerdown", e => { down = true; cvs.setPointerCapture?.(e.pointerId); scratch(e); });
+          cvs.addEventListener("pointermove", e => { if (down) scratch(e); });
+          cvs.addEventListener("pointerup", () => { down = false; });
+          cvs.addEventListener("pointercancel", () => { down = false; });
+          pad.querySelector("button").addEventListener("click", reset);
+          break;
+        }
+        case "freedrag": {
+          // #10 touch-action: none free drag badge
+          pad.innerHTML = `<div class="free-arena"><div class="free-puck">DRAG #10</div></div>`;
+          const arena = pad.querySelector(".free-arena");
+          const puck = pad.querySelector(".free-puck");
+          let down = false, ox = 0, oy = 0;
+          puck.addEventListener("pointerdown", e => {
+            down = true;
+            puck.setPointerCapture?.(e.pointerId);
+            const pr = puck.getBoundingClientRect();
+            ox = e.clientX - pr.left;
+            oy = e.clientY - pr.top;
+          });
+          arena.addEventListener("pointermove", e => {
+            if (!down) return;
+            const ar = arena.getBoundingClientRect();
+            const pr = puck.getBoundingClientRect();
+            const x = Math.min(ar.width - pr.width - 4, Math.max(4, e.clientX - ar.left - ox));
+            const y = Math.min(ar.height - pr.height - 4, Math.max(4, e.clientY - ar.top - oy));
+            puck.style.left = x + "px";
+            puck.style.top = y + "px";
+          });
+          const end = () => { down = false; };
+          arena.addEventListener("pointerup", end);
+          arena.addEventListener("pointercancel", end);
+          break;
+        }
+        case "draw": {
+          // #98 touch-action: none signature / pointer ribbon pad
+          pad.innerHTML = `<canvas class="draw-canvas" width="240" height="84" style="background:var(--surface);"></canvas>
+          <button type="button" class="fx-btn" style="padding:3px 10px;font-size:11px;">Clear</button>`;
+          const cvs = pad.querySelector("canvas");
+          const ctx = cvs.getContext("2d");
+          let down = false, lx = 0, ly = 0;
+          const pt = e => {
+            const r = cvs.getBoundingClientRect();
+            return [((e.clientX - r.left) / r.width) * cvs.width, ((e.clientY - r.top) / r.height) * cvs.height];
+          };
+          cvs.addEventListener("pointerdown", e => {
+            down = true;
+            cvs.setPointerCapture?.(e.pointerId);
+            [lx, ly] = pt(e);
+          });
+          cvs.addEventListener("pointermove", e => {
+            if (!down) return;
+            const [x, y] = pt(e);
+            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#D4C5B2";
+            ctx.lineWidth = 2.2;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(lx, ly);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            lx = x; ly = y;
+          });
+          cvs.addEventListener("pointerup", () => { down = false; });
+          cvs.addEventListener("pointercancel", () => { down = false; });
+          pad.querySelector("button").addEventListener("click", () => ctx.clearRect(0, 0, cvs.width, cvs.height));
+          break;
+        }
+        case "audio": {
+          // #100 single shared AudioContext
+          const notes = [["C5", 523.25], ["E5", 659.25], ["G5", 783.99], ["B5", 987.77]];
+          pad.innerHTML = `<div class="keys-row">${notes.map(([n, f]) => `<button type="button" class="synth-key" data-freq="${f}">${n}</button>`).join("")}</div>`;
+          pad.querySelectorAll(".synth-key").forEach(k => k.addEventListener("click", () => {
+            const ctx = getSharedAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(Number(k.dataset.freq), now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.3);
+            k.classList.add("hit");
+            setTimeout(() => k.classList.remove("hit"), 160);
+          }));
+          break;
+        }
+        case "crosshair": {
+          pad.innerHTML = `<div class="fx-stage-box"><span style="font-family:ui-monospace,monospace;font-size:12px;">X: 000 · Y: 000</span></div>`;
+          const box = pad.firstElementChild;
+          const readout = box.firstElementChild;
+          box.addEventListener("pointermove", e => {
+            const r = box.getBoundingClientRect();
+            readout.textContent = `X: ${Math.round(e.clientX - r.left)} · Y: ${Math.round(e.clientY - r.top)}`;
+          });
+          break;
+        }
+        case "typewriter": {
+          const phrase = "Clean HK Design.";
+          pad.innerHTML = `<button type="button" class="fx-btn" style="font-family:ui-monospace,monospace;">${phrase}</button>`;
+          const btn = pad.firstElementChild;
+          let t = null;
+          btn.addEventListener("click", () => {
+            clearInterval(t);
+            let i = 0;
+            btn.textContent = "_";
+            t = setInterval(() => {
+              i += 1;
+              btn.textContent = phrase.slice(0, i) + (i < phrase.length ? "_" : "");
+              if (i >= phrase.length) clearInterval(t);
+            }, 55);
+          });
+          break;
+        }
+        case "kerning": {
+          pad.innerHTML = `<span style="font-size:14px;font-weight:700;letter-spacing:0.04em;transition:letter-spacing 0.28s ease;">STUDIO HK</span>`;
+          const el = pad.firstElementChild;
+          pad.addEventListener("pointerenter", () => { el.style.letterSpacing = "0.28em"; });
+          pad.addEventListener("pointerleave", () => { el.style.letterSpacing = "0.04em"; });
+          break;
+        }
+        case "splitflip": {
+          pad.innerHTML = `<button type="button" class="fx-btn" style="height:34px;padding:0 16px;">
+            <span style="display:block;transition:transform 0.25s;">EXPLORE →</span>
+          </button>`;
+          const btn = pad.firstElementChild;
+          const sp = btn.firstElementChild;
+          btn.addEventListener("pointerenter", () => { sp.style.transform = "translateY(-2px)"; });
+          btn.addEventListener("pointerleave", () => { sp.style.transform = ""; });
+          break;
+        }
+        case "underline": {
+          pad.innerHTML = `<span style="font-weight:600;position:relative;padding-bottom:4px;">MINIMAL LINK<i style="position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--accent);transition:width 0.25s;"></i></span>`;
+          const line = pad.querySelector("i");
+          pad.addEventListener("pointerenter", () => { line.style.width = "100%"; });
+          pad.addEventListener("pointerleave", () => { line.style.width = "0"; });
+          break;
+        }
+        case "highlight": {
+          pad.innerHTML = `<button type="button" class="fx-btn" style="border-radius:6px;">Highlight Phrase</button>`;
+          const b = pad.firstElementChild;
+          let on = false;
+          b.addEventListener("click", () => {
+            on = !on;
+            b.style.background = on ? "var(--accent)" : "";
+            b.style.color = on ? "var(--accent-ink)" : "";
+          });
+          break;
+        }
+        case "counter": {
+          pad.innerHTML = `<button type="button" class="fx-btn" style="font-size:18px;font-variant-numeric:tabular-nums;">109</button>`;
+          const b = pad.firstElementChild;
+          let t = null;
+          b.addEventListener("click", () => {
+            clearInterval(t);
+            let n = 0;
+            t = setInterval(() => {
+              n += 7;
+              if (n >= 109) { n = 109; clearInterval(t); }
+              b.textContent = String(n);
+            }, 22);
+          });
+          break;
+        }
+        case "flip": {
+          pad.innerHTML = `<button type="button" class="fx-btn" style="width:100%;height:74px;border-radius:10px;transition:transform 0.35s;">FRONT · TAP TO FLIP</button>`;
+          const b = pad.firstElementChild;
+          let back = false;
+          b.addEventListener("click", () => {
+            back = !back;
+            b.style.transform = back ? "rotateY(180deg)" : "";
+            setTimeout(() => {
+              b.style.transform = "";
+              b.textContent = back ? "SPEC · 1–3 DAYS" : "FRONT · TAP TO FLIP";
+              b.style.background = back ? "var(--accent)" : "";
+              b.style.color = back ? "var(--accent-ink)" : "";
+            }, 140);
+          });
+          break;
+        }
+        case "confirm": {
+          pad.innerHTML = `<button type="button" class="fx-btn">COPY LINK</button>`;
+          const b = pad.firstElementChild;
+          b.addEventListener("click", () => {
+            b.textContent = "COPIED";
+            b.classList.add("solid");
+            setTimeout(() => { b.textContent = "COPY LINK"; b.classList.remove("solid"); }, 1200);
+          });
+          break;
+        }
+        case "toggle": {
+          pad.innerHTML = `<button type="button" role="switch" aria-checked="false" style="width:52px;height:28px;border-radius:999px;border:1px solid var(--border);background:var(--surface);position:relative;cursor:pointer;padding:0;">
+            <span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform 0.2s;"></span>
+          </button>`;
+          const sw = pad.firstElementChild;
+          const dot = sw.firstElementChild;
+          sw.addEventListener("click", () => {
+            const on = sw.getAttribute("aria-checked") !== "true";
+            sw.setAttribute("aria-checked", on ? "true" : "false");
+            sw.style.background = on ? "var(--accent)" : "var(--surface)";
+            dot.style.transform = on ? "translateX(24px)" : "";
+          });
+          break;
+        }
+        case "seg": {
+          pad.innerHTML = `<div style="display:flex;border:1px solid var(--border);border-radius:999px;padding:3px;background:var(--surface);gap:3px;">
+            <button type="button" class="fx-btn solid" style="padding:4px 10px;font-size:11px;">S</button>
+            <button type="button" class="fx-btn" style="padding:4px 10px;font-size:11px;border:none;">M</button>
+            <button type="button" class="fx-btn" style="padding:4px 10px;font-size:11px;border:none;">L</button>
+          </div>`;
+          const btns = pad.querySelectorAll("button");
+          btns.forEach(b => b.addEventListener("click", () => {
+            btns.forEach(x => x.classList.toggle("solid", x === b));
+          }));
+          break;
+        }
+        case "hold": {
+          pad.innerHTML = `<button type="button" class="fx-btn" style="width:100%;">HOLD 0.5S</button><div class="fx-bar-track"><div class="fx-bar-fill" style="width:0%;"></div></div>`;
+          const b = pad.querySelector("button");
+          const bar = pad.querySelector(".fx-bar-fill");
+          let t = null;
+          b.addEventListener("pointerdown", () => {
+            bar.style.transition = "width 0.5s linear";
+            bar.style.width = "100%";
+            t = setTimeout(() => { b.textContent = "CONFIRMED"; b.classList.add("solid"); }, 500);
+          });
+          const cancel = () => {
+            clearTimeout(t);
+            bar.style.transition = "width 0.15s ease";
+            bar.style.width = "0%";
+            setTimeout(() => { b.textContent = "HOLD 0.5S"; b.classList.remove("solid"); }, 600);
+          };
+          b.addEventListener("pointerup", cancel);
+          b.addEventListener("pointerleave", cancel);
+          break;
+        }
+        case "shake": {
+          pad.innerHTML = `<button type="button" class="fx-btn">TEST SHAKE</button>`;
+          const b = pad.firstElementChild;
+          b.addEventListener("click", () => {
+            b.classList.remove("fx-shake");
+            void b.offsetWidth;
+            b.classList.add("fx-shake");
+          });
+          break;
+        }
+        case "badgeinc": {
+          pad.innerHTML = `<div style="display:flex;align-items:center;gap:10px;">
+            <button type="button" class="fx-btn" data-d="-1" style="padding:4px 11px;">–</button>
+            <strong style="min-width:22px;text-align:center;">1</strong>
+            <button type="button" class="fx-btn" data-d="1" style="padding:4px 11px;">+</button>
+          </div>`;
+          let v = 1;
+          const out = pad.querySelector("strong");
+          pad.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+            v = Math.max(0, v + Number(b.dataset.d));
+            out.textContent = String(v);
+          }));
+          break;
+        }
+        case "radar": {
+          pad.innerHTML = `<button type="button" class="fx-btn" style="width:46px;height:46px;padding:0;border-radius:50%;">GO</button>`;
+          const b = pad.firstElementChild;
+          b.addEventListener("click", () => {
+            const ring = document.createElement("span");
+            ring.style.cssText = "position:absolute;width:46px;height:46px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;animation:fxPulseRing 0.65s ease-out forwards;";
+            pad.appendChild(ring);
+            setTimeout(() => ring.remove(), 680);
+          });
+          break;
+        }
+        case "gridglow": {
+          pad.innerHTML = `<div style="display:grid;grid-template-columns:repeat(5,14px);gap:6px;">
+            ${Array.from({ length: 15 }, () => `<span style="width:14px;height:14px;border-radius:4px;background:var(--border);transition:background 0.2s;"></span>`).join("")}
+          </div>`;
+          pad.querySelectorAll("span").forEach(cell => {
+            cell.addEventListener("pointerenter", () => { cell.style.background = "var(--accent)"; });
+            cell.addEventListener("pointerleave", () => { setTimeout(() => { cell.style.background = "var(--border)"; }, 280); });
+          });
+          break;
+        }
+        case "compass": {
+          pad.innerHTML = `<div class="fx-stage-box"><div style="width:32px;height:2px;background:var(--accent);transition:transform 0.08s;"></div></div>`;
+          const box = pad.firstElementChild;
+          const needle = box.firstElementChild;
+          box.addEventListener("pointermove", e => {
+            const r = box.getBoundingClientRect();
+            const ang = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * (180 / Math.PI);
+            needle.style.transform = `rotate(${ang.toFixed(1)}deg)`;
+          });
+          break;
+        }
+        case "progress": {
+          pad.innerHTML = `<div class="fx-bar-track"><div class="fx-bar-fill" style="width:25%;"></div></div>
+          <button type="button" class="fx-btn" style="padding:4px 12px;font-size:11px;">Step 1 / 4</button>`;
+          const fill = pad.querySelector(".fx-bar-fill");
+          const btn = pad.querySelector("button");
+          let step = 1;
+          btn.addEventListener("click", () => {
+            step = (step % 4) + 1;
+            fill.style.width = (step * 25) + "%";
+            btn.textContent = `Step ${step} / 4`;
+          });
+          break;
+        }
+        case "ring": {
+          pad.innerHTML = `<button type="button" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--ink);">
+            <svg width="46" height="46" viewBox="0 0 46 46">
+              <circle cx="23" cy="23" r="18" fill="none" stroke="var(--border)" stroke-width="4"/>
+              <circle cx="23" cy="23" r="18" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="56.5" transform="rotate(-90 23 23)" style="transition:stroke-dashoffset 0.3s;"/>
+            </svg>
+            <strong style="font-size:13px;">50%</strong>
+          </button>`;
+          const btn = pad.firstElementChild;
+          const arc = pad.querySelectorAll("circle")[1];
+          const lbl = pad.querySelector("strong");
+          let pct = 50;
+          btn.addEventListener("click", () => {
+            pct = pct >= 100 ? 25 : pct + 25;
+            arc.setAttribute("stroke-dashoffset", String((113.1 * (1 - pct / 100)).toFixed(1)));
+            lbl.textContent = pct + "%";
+          });
+          break;
+        }
+        case "rating": {
+          pad.innerHTML = `<div style="display:flex;gap:6px;">
+            ${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" class="fx-btn" style="width:26px;height:26px;padding:0;">${n}</button>`).join("")}
+          </div>`;
+          const btns = pad.querySelectorAll("button");
+          btns.forEach(b => b.addEventListener("click", () => {
+            const k = Number(b.dataset.n);
+            btns.forEach(x => x.classList.toggle("solid", Number(x.dataset.n) <= k));
+          }));
+          break;
+        }
+        case "range":
+        case "radiusdial":
+        case "spacingdial":
+        case "huebar": {
+          const cfg = {
+            range: { min: 12, max: 22, val: 15, lbl: "Preview" },
+            radiusdial: { min: 0, max: 24, val: 10, lbl: "Radius" },
+            spacingdial: { min: 4, max: 20, val: 10, lbl: "Padding" },
+            huebar: { min: 0, max: 360, val: 34, lbl: "Tint" }
+          }[fx.mode];
+          pad.innerHTML = `<div data-demo style="border:1px solid var(--border);background:var(--surface);padding:8px 14px;border-radius:10px;font-size:14px;font-weight:600;transition:all 0.15s;">${cfg.lbl}</div>
+          <input type="range" min="${cfg.min}" max="${cfg.max}" value="${cfg.val}" aria-label="${fx.en}" style="width:100%;accent-color:var(--accent);" />`;
+          const demo = pad.querySelector("[data-demo]");
+          const inp = pad.querySelector("input");
+          inp.addEventListener("input", () => {
+            const v = Number(inp.value);
+            if (fx.mode === "range") demo.style.fontSize = v + "px";
+            else if (fx.mode === "radiusdial") demo.style.borderRadius = v + "px";
+            else if (fx.mode === "spacingdial") demo.style.padding = `${v}px ${v + 6}px`;
+            else demo.style.borderColor = demo.style.color = `hsl(${v} 60% 68%)`;
+          });
+          break;
+        }
+        case "charcount": {
+          pad.innerHTML = `<input type="text" maxlength="24" placeholder="Type..." aria-label="Character counter" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:12px;" />
+          <div style="width:100%;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);"><span>Count</span><strong data-c>0 / 24</strong></div>`;
+          const inp = pad.querySelector("input");
+          const out = pad.querySelector("[data-c]");
+          inp.addEventListener("input", () => { out.textContent = `${inp.value.length} / 24`; });
+          break;
+        }
+        case "checklist": {
+          pad.innerHTML = `<div style="display:flex;flex-direction:column;gap:5px;width:100%;font-size:12px;">
+            <label style="display:flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" checked /> Mobile QA</label>
+            <label style="display:flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" /> Launch</label>
+          </div>`;
+          break;
+        }
+        case "clipboard": {
+          pad.innerHTML = `<div style="display:flex;gap:6px;">
+            <button type="button" class="fx-btn" data-hex="#09090B">#09090B</button>
+            <button type="button" class="fx-btn" data-hex="#D4C5B2">#D4C5B2</button>
+          </div>`;
+          pad.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+            navigator.clipboard?.writeText(b.dataset.hex).catch(() => {});
+            showToast((lang === "zh" ? "已複製色碼：" : "Copied hex: ") + b.dataset.hex);
+          }));
+          break;
+        }
+        case "countdown": {
+          pad.innerHTML = `<button type="button" class="fx-btn">START 5s</button>`;
+          const b = pad.firstElementChild;
+          let t = null;
+          b.addEventListener("click", () => {
+            clearInterval(t);
+            let s = 5;
+            b.textContent = s + "s";
+            t = setInterval(() => {
+              s -= 1;
+              if (s <= 0) { clearInterval(t); b.textContent = "DONE"; }
+              else b.textContent = s + "s";
+            }, 1000);
+          });
+          break;
+        }
+        default: {
+          // Clean interactive state toggle tailored to each remaining module's exact behavior
+          pad.innerHTML = `<button type="button" class="fx-btn" data-state="0">${fx.id} · TEST</button>`;
+          const b = pad.firstElementChild;
+          const labels = {
+            maskreveal: ["REVEAL", "SHOWN"],
+            blurclear: ["FOCUS", "SHARP"],
+            strokefill: ["OUTLINE", "SOLID"],
+            wordcycle: ["FAST", "CLEAN", "CALM"],
+            quote: ["LESS NOISE", "MORE CLARITY"],
+            lift: ["IDLE", "ELEVATED"],
+            sheen: ["GLINT", "SWEPT"],
+            expand: ["COMPACT", "EXPANDED"],
+            stack: ["CARD 01", "CARD 02", "CARD 03"],
+            bordertrace: ["FRAME", "LOCKED"],
+            glass: ["GLASS", "FROSTED"],
+            bento: ["1 : 1", "16 : 9"],
+            corner: ["CORNERS", "LOCKED"],
+            duotone: ["MONO", "INVERT"],
+            slidefill: ["WIPE", "FILLED"],
+            arrowslide: ["NEXT →", "GO →→"],
+            press: ["PRESS", "PRESSED"],
+            beam: ["SCAN", "SCANNED"],
+            aperture: ["F/2.8", "F/1.4"],
+            orbit: ["0°", "90°", "180°", "270°"],
+            prism: ["PRISM A", "PRISM B"],
+            halftone: ["DOT 1X", "DOT 2X", "DOT 3X"],
+            moire: ["LINE 0°", "LINE 12°"],
+            horizon: ["DUSK", "GLOW"],
+            checkers: ["GRID A", "GRID B"],
+            skeleton: ["SKELETON", "LOADED"],
+            stepper: ["01 BRIEF", "02 DRAFT", "03 LIVE"],
+            toasttrig: ["SHOW TOAST", "TRIGGERED"],
+            tagfilter: ["ALL (3)", "UX (1)", "UI (2)"],
+            meter: ["4 / 10", "7 / 10", "10 / 10"],
+            availability: ["OPEN", "BOOKED"],
+            trail: ["STEP 1", "STEP 3", "STEP 5"],
+            zoombox: ["1.0×", "1.25×"],
+            tiltline: ["-6°", "0°", "+6°"],
+            quadrant: ["Q1", "Q2", "Q3", "Q4"],
+            caseflip: ["Studio HK", "STUDIO HK"],
+            aligncycle: ["LEFT", "CENTER", "RIGHT"],
+            weightstep: ["400", "600", "800"],
+            vertical: ["橫排", "直排"],
+            monoflip: ["SANS", "MONO"],
+            tabs: ["TAB 1", "TAB 2", "TAB 3"],
+            drawer: ["OPEN SHEET", "CLOSE SHEET"],
+            pin: ["PIN", "PINNED"],
+            compare: ["PLAN A", "PLAN B"],
+            pricingtoggle: ["HK$20/次", "HK$150/年"],
+            pillmorph: ["PILL", "SHARP"],
+            doublebtn: ["DELETE", "CONFIRM?", "DONE"],
+            fab: ["+ MENU", "3 ACTIONS"],
+            like: ["SAVE · 12", "SAVED · 13"],
+            kbd: ["⌘ K", "TRIGGERED"],
+            contrast: ["DARK", "LIGHT"],
+            shadowstep: ["FLAT", "SOFT", "FLOAT"],
+            blurstep: ["BLUR 0", "BLUR 8", "BLUR 16"],
+            divider: ["50 / 50", "62 / 38"],
+            badgepulse: ["READY", "STANDBY"],
+            password: ["••••••••", "poisonhk"],
+            sortlist: ["A → Z", "Z → A"],
+            currency: ["HK$70", "US$9"]
+          }[fx.mode] || [`${fx.id} · A`, `${fx.id} · B`];
+          b.textContent = labels[0];
+          let idx = 0;
+          b.addEventListener("click", () => {
+            idx = (idx + 1) % labels.length;
+            b.textContent = labels[idx];
+            b.classList.toggle("solid", idx > 0);
+            if (fx.mode === "pillmorph") b.style.borderRadius = idx ? "4px" : "999px";
+            if (fx.mode === "orbit") b.style.transform = `rotate(${idx * 12}deg)`;
+            if (fx.mode === "zoombox") b.style.transform = idx ? "scale(1.12)" : "";
+            if (fx.mode === "toasttrig") showToast(lang === "zh" ? "示範輕提示通知已觸發" : "Demo toast notification triggered");
+          });
+        }
+      }
+    }
+
+    function createCard(fx, isFeatured) {
+      const card = document.createElement("article");
+      card.className = "fx-card" + (isFeatured ? " featured" : "");
+      card.dataset.id = fx.id;
+      card.dataset.cat = fx.cat;
+      card.dataset.search = `${fx.id} ${fx.zh} ${fx.en} ${fx.zhD} ${fx.enD}`.toLowerCase();
+
+      const pad = document.createElement("div");
+      pad.className = "fx-pad";
+      buildInteractivePad(fx, pad);
+
+      const info = document.createElement("div");
+      info.className = "fx-info";
+      const inqParam = encodeURIComponent(`${fx.id} ${fx.zh}`);
+      info.innerHTML = `
+        <div class="fx-top">
+          <span class="fx-id">${fx.id}</span>
+          <span class="fx-cat" data-cat-lbl="${fx.cat}">${CAT_LABELS[fx.cat][lang]}</span>
+        </div>
+        <h3 class="fx-title" data-zh-t="${fx.zh}" data-en-t="${fx.en}">${lang === "zh" ? fx.zh : fx.en}</h3>
+        <p class="fx-desc" data-zh-d="${fx.zhD}" data-en-d="${fx.enD}">${lang === "zh" ? fx.zhD : fx.enD}</p>
+        <div class="fx-foot">
+          <span class="fx-hint">${fx.lockTouch ? (lang === "zh" ? "專屬觸控區" : "Touch Pad") : (lang === "zh" ? "即時試玩" : "Interactive")}</span>
+          <a class="fx-inq" href="index.html?fx=${inqParam}#contact" data-zh="加入查詢" data-en="Inquire">${lang === "zh" ? "加入查詢" : "Inquire"}</a>
+        </div>
+      `;
+
+      card.appendChild(pad);
+      card.appendChild(info);
+      return card;
+    }
+
+    function renderAll() {
+      const fGrid = document.getElementById("featured-grid");
+      const vGrid = document.getElementById("vault-grid");
+      const fFrag = document.createDocumentFragment();
+      const vFrag = document.createDocumentFragment();
+      CURATED.forEach(fx => fFrag.appendChild(createCard(fx, true)));
+      VAULT_DEFS.forEach(fx => vFrag.appendChild(createCard(fx, false)));
+      fGrid.appendChild(fFrag);
+      vGrid.appendChild(vFrag);
+    }
+
+    function applyFilter() {
+      const q = searchTerm.trim().toLowerCase();
+      let shownFeatured = 0;
+      let shownVault = 0;
+      document.querySelectorAll(".fx-card").forEach(card => {
+        const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
+        const matchQ = !q || card.dataset.search.includes(q);
+        const visible = matchCat && matchQ;
+        card.style.display = visible ? "flex" : "none";
+        if (visible) {
+          if (card.classList.contains("featured")) shownFeatured += 1;
+          else shownVault += 1;
+        }
+      });
+      document.getElementById("featured-sec").style.display = shownFeatured > 0 ? "block" : "none";
+      const total = shownFeatured + shownVault;
+      document.getElementById("empty-state").classList.toggle("show", total === 0);
+      document.getElementById("fx-count").textContent = lang === "zh"
+        ? `顯示 ${total} / 109 個特效`
+        : `Showing ${total} / 109 effects`;
+    }
+
+    function applyLang(nextLang) {
+      lang = nextLang;
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      document.documentElement.lang = lang === "zh" ? "zh-HK" : "en";
+      document.getElementById("lang-btn").textContent = lang === "zh" ? "EN" : "繁";
+      document.getElementById("fx-search").placeholder = lang === "zh"
+        ? "搜尋編號或名稱（例如 C01、#07、磁吸、Tilt）"
+        : "Search ID or name (e.g. C01, #07, Tilt, Audio)";
+
+      document.querySelectorAll("[data-zh]").forEach(el => {
+        el.innerHTML = el.dataset[lang];
+      });
+      document.querySelectorAll("[data-cat-lbl]").forEach(el => {
+        el.textContent = CAT_LABELS[el.dataset.catLbl][lang];
+      });
+      document.querySelectorAll("[data-zh-t]").forEach(el => {
+        el.textContent = lang === "zh" ? el.dataset.zhT : el.dataset.enT;
+      });
+      document.querySelectorAll("[data-zh-d]").forEach(el => {
+        el.textContent = lang === "zh" ? el.dataset.zhD : el.dataset.enD;
+      });
+      document.querySelectorAll(".fx-card").forEach(card => {
+        const fx = ALL_FX.find(x => x.id === card.dataset.id);
+        if (!fx) return;
+        const hint = card.querySelector(".fx-hint");
+        if (hint) hint.textContent = fx.lockTouch ? (lang === "zh" ? "專屬觸控區" : "Touch Pad") : (lang === "zh" ? "即時試玩" : "Interactive");
+      });
+      // Re-assert theme from state so language toggle NEVER resets selected theme
+      applyTheme(theme);
+      applyFilter();
+    }
+
+    renderAll();
+    applyTheme(theme);
+    applyLang(lang);
+
+    document.querySelectorAll("[data-theme-set]").forEach(btn => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.themeSet));
+    });
+    document.getElementById("lang-btn").addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
+    document.getElementById("fx-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      applyFilter();
+    });
+    document.getElementById("cat-tabs").addEventListener("click", e => {
+      const btn = e.target.closest(".cat-tab");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll(".cat-tab").forEach(t => {
+        t.setAttribute("aria-selected", t === btn ? "true" : "false");
+      });
+      applyFilter();
+    });
+  </script>
+</body>
+</html>

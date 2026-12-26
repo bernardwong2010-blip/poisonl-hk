@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOWLOON CLUB® — Streetwear Drop | Demo by POISON L.HK STUDIO</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root {
+      --bg: #EFEFEA;
+      --surface: #FFFFFF;
+      --ink: #0A0A0A;
+      --muted: #555550;
+      --acid: #C8FF00;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans CJK HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .demo-bar {
+      background: #0A0A0A; color: #E4E4E0; font-size: 12px; padding: 9px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .demo-bar a, .demo-bar button {
+      color: #FFFFFF; text-decoration: none; font-weight: 600;
+      background: transparent; border: none; font: inherit; cursor: pointer; padding: 0;
+    }
+    .ticker {
+      background: var(--acid); color: var(--ink); border-bottom: 2px solid var(--ink);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.08em; padding: 8px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .bag-toggle {
+      background: var(--ink); color: var(--acid); border: none; padding: 5px 12px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.06em; cursor: pointer;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 2px solid var(--ink); padding: 20px 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .logo { font-size: 22px; font-weight: 900; letter-spacing: -0.04em; color: var(--ink); text-decoration: none; }
+    .hdr-right { display: flex; gap: 12px; align-items: center; font-size: 13px; font-weight: 800; }
+    .lang-btn {
+      border: 2px solid var(--ink); background: transparent; color: var(--ink);
+      padding: 5px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .bag-panel {
+      display: none; border-bottom: 2px solid var(--ink); background: var(--surface); padding: 20px 0;
+    }
+    .bag-panel.open { display: block; }
+    .bag-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .bag-items { display: flex; flex-direction: column; gap: 8px; font-size: 13px; margin-bottom: 14px; }
+    .bag-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #E2E2DC; }
+    .bag-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-weight: 800; font-size: 14px; }
+    .clear-btn {
+      border: 2px solid var(--ink); background: transparent; color: var(--ink);
+      padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .hero { padding: 60px 0; border-bottom: 2px solid var(--ink); display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: end; }
+    h1 { font-size: clamp(38px, 6.5vw, 72px); line-height: 0.98; letter-spacing: -0.045em; margin: 0 0 18px; font-weight: 900; }
+    .lead { font-size: 16px; color: var(--muted); max-width: 46ch; margin: 0 0 24px; }
+    .size-label { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .sizes { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sz {
+      border: 2px solid var(--ink); background: transparent; color: var(--ink);
+      padding: 8px 16px; font-weight: 800; cursor: pointer;
+    }
+    .sz.active { background: var(--ink); color: #FFFFFF; }
+    .spec-box { border: 2px solid var(--ink); background: var(--surface); padding: 20px; font-size: 13px; }
+    .spec-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #E2E2DC; }
+    .spec-row:last-child { border-bottom: none; }
+    section { padding: 56px 0; border-bottom: 2px solid var(--ink); }
+    .drop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .item {
+      border: 2px solid var(--ink); background: var(--surface); padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .item-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .item-tag { display: inline-block; background: var(--ink); color: var(--acid); font-size: 11px; font-weight: 800; padding: 3px 8px; letter-spacing: 0.06em; }
+    .item-spec { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; }
+    .item h3 { margin: 12px 0 4px; font-size: 20px; letter-spacing: -0.02em; }
+    .add-btn {
+      width: 100%; background: var(--ink); color: #FFFFFF; border: none; padding: 12px;
+      font-weight: 800; font-size: 13px; letter-spacing: 0.06em; cursor: pointer;
+    }
+    .add-btn:hover { opacity: 0.88; }
+    footer {
+      padding: 36px 0; font-size: 13px; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: var(--acid); padding: 10px 20px; font-size: 13px;
+      font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 40;
+      max-width: calc(100vw - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 720px) { .hero, .drop-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <span data-zh="KOWLOON CLUB® — 示範概念網站（POISON L.HK STUDIO）" data-en="KOWLOON CLUB® — Concept Demo (POISON L.HK STUDIO)">KOWLOON CLUB® — 示範概念網站（POISON L.HK STUDIO）</span>
+    <a id="demo-back" href="../index.html#work" data-zh="返回主頁" data-en="Back to Studio">返回主頁</a>
+  </div>
+
+  <div class="ticker">
+    <span>DROP 04 · HONG KONG</span>
+    <button type="button" class="bag-toggle" id="bag-toggle" aria-expanded="false" aria-controls="bag-panel">BAG (0)</button>
+  </div>
+
+  <div class="bag-panel" id="bag-panel" aria-live="polite">
+    <div class="wrap">
+      <div class="bag-head">
+        <strong data-zh="示範購物袋" data-en="DEMO BAG">示範購物袋</strong>
+        <button type="button" class="clear-btn" id="bag-clear" data-zh="清空" data-en="CLEAR">清空</button>
+      </div>
+      <div class="bag-items" id="bag-items"></div>
+      <div class="bag-foot">
+        <span id="bag-total">TOTAL: HK$0</span>
+        <span style="font-size:12px;color:var(--muted);font-weight:600;" data-zh="示範互動 · 無真實扣款" data-en="Demo preview · No real checkout">示範互動 · 無真實扣款</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <a href="#top" class="logo">KOWLOON CLUB®</a>
+      <div class="hdr-right">
+        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">EN</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <div>
+          <h1 data-zh="水泥灰、<br>重磅棉料。" data-en="CONCRETE.<br>HEAVYWEIGHT.">水泥灰、<br>重磅棉料。</h1>
+          <p class="lead" data-zh="九龍限定發售。先揀尺碼再加入購物袋，點擊頂部 BAG 按鈕即可展開即時小計。" data-en="Limited Hong Kong capsule release. Pick a size, add items, and toggle BAG above for a live tally.">九龍限定發售。先揀尺碼再加入購物袋，點擊頂部 BAG 按鈕即可展開即時小計。</p>
+          <div class="size-label" data-zh="選擇尺碼" data-en="SELECT SIZE">選擇尺碼</div>
+          <div class="sizes" id="size-list">
+            <button type="button" class="sz" aria-pressed="false" data-sz="S">S</button>
+            <button type="button" class="sz active" aria-pressed="true" data-sz="M">M</button>
+            <button type="button" class="sz" aria-pressed="false" data-sz="L">L</button>
+            <button type="button" class="sz" aria-pressed="false" data-sz="XL">XL</button>
+          </div>
+        </div>
+        <aside class="spec-box" aria-label="Release Specifications">
+          <div style="font-weight:900;letter-spacing:0.06em;margin-bottom:8px;">DROP 04 / SPEC SHEET</div>
+          <div class="spec-row"><span data-zh="地區" data-en="REGION">地區</span><strong>KOWLOON, HK</strong></div>
+          <div class="spec-row"><span data-zh="布料" data-en="FABRIC">布料</span><strong>320–480 GSM</strong></div>
+          <div class="spec-row"><span data-zh="發貨" data-en="SHIPPING">發貨</span><strong data-zh="順豐香港直寄" data-en="SF EXPRESS HK">順豐香港直寄</strong></div>
+        </aside>
+      </div>
+
+      <section>
+        <div class="drop-grid">
+          <div class="item">
+            <div>
+              <div class="item-top"><span class="item-tag">NEW</span><span class="item-spec">320 GSM COTTON</span></div>
+              <h3>Heavyweight Box Tee</h3>
+              <div style="font-size:14px;color:var(--muted);" data-zh="320g 精梳棉 · 落肩版型" data-en="320g combed cotton · Boxy fit">320g 精梳棉 · 落肩版型</div>
+            </div>
+            <div>
+              <div style="font-size:18px;font-weight:900;margin-bottom:10px;">HK$380</div>
+              <button type="button" class="add-btn" data-item="Heavyweight Box Tee" data-price="380">+ ADD TO BAG</button>
+            </div>
+          </div>
+
+          <div class="item">
+            <div>
+              <div class="item-top"><span class="item-tag">NEW</span><span class="item-spec">DWR NYLON</span></div>
+              <h3>Utility Cargo Pant</h3>
+              <div style="font-size:14px;color:var(--muted);" data-zh="防潑水尼龍 · 多袋剪裁" data-en="Water-repellent nylon · Multi-pocket">防潑水尼龍 · 多袋剪裁</div>
+            </div>
+            <div>
+              <div style="font-size:18px;font-weight:900;margin-bottom:10px;">HK$690</div>
+              <button type="button" class="add-btn" data-item="Utility Cargo Pant" data-price="690">+ ADD TO BAG</button>
+            </div>
+          </div>
+
+          <div class="item">
+            <div>
+              <div class="item-top"><span class="item-tag">ARCHIVE</span><span class="item-spec">480 GSM FLEECE</span></div>
+              <h3>Concrete Zip Hoodie</h3>
+              <div style="font-size:14px;color:var(--muted);" data-zh="480g 重磅衛衣 · 雙向拉鍊" data-en="480g fleece · Two-way zip">480g 重磅衛衣 · 雙向拉鍊</div>
+            </div>
+            <div>
+              <div style="font-size:18px;font-weight:900;margin-bottom:10px;">HK$760</div>
+              <button type="button" class="add-btn" data-item="Concrete Zip Hoodie" data-price="760">+ ADD TO BAG</button>
+            </div>
+          </div>
+
+          <div class="item">
+            <div>
+              <div class="item-top"><span class="item-tag">LIMITED</span><span class="item-spec">16OZ CANVAS</span></div>
+              <h3>Canvas Tote 04</h3>
+              <div style="font-size:14px;color:var(--muted);" data-zh="加厚帆布 · 絲網印字" data-en="Heavy canvas · Screen printed">加厚帆布 · 絲網印字</div>
+            </div>
+            <div>
+              <div style="font-size:18px;font-weight:900;margin-bottom:10px;">HK$240</div>
+              <button type="button" class="add-btn" data-item="Canvas Tote 04" data-price="240">+ ADD TO BAG</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>KOWLOON CLUB® · HK</span>
+      <span>Concept demo built by POISON L.HK STUDIO</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    let lang = "zh";
+    try { if (localStorage.getItem("poison_l_hk_studio_lang") === "en") lang = "en"; } catch (e) {}
+    let size = "M";
+    const bagItems = [];
+    const toast = document.getElementById("toast");
+    const bagToggle = document.getElementById("bag-toggle");
+    const bagPanel = document.getElementById("bag-panel");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => toast.classList.remove("show"), 1900);
+    }
+
+    function renderBag() {
+      const count = bagItems.reduce((s, x) => s + x.qty, 0);
+      const total = bagItems.reduce((s, x) => s + x.price * x.qty, 0);
+      bagToggle.textContent = `BAG (${count})`;
+      document.getElementById("bag-total").textContent = `TOTAL: HK$${total}`;
+      const list = document.getElementById("bag-items");
+      if (!bagItems.length) {
+        list.innerHTML = `<div style="color:var(--muted);">${lang === "zh" ? "購物袋暫時係空嘅。" : "Your demo bag is empty."}</div>`;
+      } else {
+        list.innerHTML = bagItems.map(x =>
+          `<div class="bag-row"><span>${x.name} (${x.size}) × ${x.qty}</span><strong>HK$${x.price * x.qty}</strong></div>`
+        ).join("");
+      }
+    }
+
+    function applyLang(l) {
+      lang = l;
+      try { localStorage.setItem("poison_l_hk_studio_lang", l); } catch (e) {}
+      document.documentElement.lang = l === "zh" ? "zh-HK" : "en";
+      document.getElementById("lang-toggle").textContent = l === "zh" ? "EN" : "繁";
+      document.querySelectorAll("[data-zh]").forEach(el => { el.innerHTML = el.dataset[l]; });
+      if (window.self !== window.top) {
+        const back = document.getElementById("demo-back");
+        if (back) back.textContent = l === "zh" ? "關閉預覽" : "Close Preview";
+      }
+      renderBag();
+    }
+
+    if (window.self !== window.top) {
+      const back = document.getElementById("demo-back");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "demo-back";
+      btn.textContent = lang === "zh" ? "關閉預覽" : "Close Preview";
+      btn.addEventListener("click", () => window.parent.postMessage({ type: "poison-close-demo" }, "*"));
+      back.replaceWith(btn);
+    }
+
+    bagToggle.addEventListener("click", () => {
+      const open = bagPanel.classList.toggle("open");
+      bagToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    document.getElementById("bag-clear").addEventListener("click", () => {
+      bagItems.length = 0;
+      renderBag();
+      showToast(lang === "zh" ? "已清空購物袋" : "Bag cleared");
+    });
+
+    document.querySelectorAll(".sz").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".sz").forEach(b => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      size = btn.dataset.sz;
+    }));
+
+    document.querySelectorAll(".add-btn").forEach(btn => btn.addEventListener("click", () => {
+      const name = btn.dataset.item;
+      const price = Number(btn.dataset.price || 0);
+      const found = bagItems.find(x => x.name === name && x.size === size);
+      if (found) found.qty += 1;
+      else bagItems.push({ name, size, price, qty: 1 });
+      renderBag();
+      showToast((lang === "zh" ? "已加入購物袋：" : "Added: ") + `${name} (${size})`);
+    }));
+
+    document.getElementById("lang-toggle").addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
+    applyLang(lang);
+  </script>
+</body>
+</html>
